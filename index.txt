@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Araceli y José Luis · Nos casamos</title>
+<meta name="claude:search" content="Invitación de boda web con un sobre sellado con lacre que se abre en 3D, flores en acuarela, anillos, cuenta regresiva, ceremonia y recepción, código de vestimenta y confirmación de asistencia con pase por familia. Cada familia ve su mesa en un mapa del salón y un código QR de entrada. Incluye un panel de administración para acomodar invitados en el mapa de mesas, escanear los QR en la entrada y pedir reconfirmación con lista de espera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f1e7;--paper:#fffdf8;--olive:#2f3c2b;--olive2:#435440;--sage:#8f9f7f;--sage2:#dfe5d5;--gold:#a8844f;--gold2:#e8d9bd;--blush:#e8b7b3;--ink:#2a2a24;--mute:#6c6b60;--red:#d23a52;--green:#2f9e6a;--amber:#d79a2b;--blue:#3a6fd6;--line:#e6dccb;
+--papel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg) var(--papel);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+body.cerrado{overflow:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0;color:var(--olive)}
+h2{font-size:clamp(32px,6vw,46px)}
+h3{font-size:26px}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+.hide{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg.ico{width:44px;height:44px;color:var(--gold)}
+
+/* ---------- Sobre ---------- */
+#sobre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(110% 80% at 50% 35%,#46563f,#1d271b 75%);transition:opacity 1s ease,visibility 0s linear 1s;overflow:hidden}
+#sobre.fin{opacity:0;visibility:hidden}
+#sobre .titulo{color:#e7dcc2;font:italic 22px "Cormorant Garamond",serif;text-align:center;margin-bottom:34px;transition:opacity .5s}
+#sobre.s1 .titulo,#sobre.s1 .abrir{opacity:0;pointer-events:none}
+.escena{perspective:1400px}
+.env{position:relative;width:min(440px,86vw);aspect-ratio:1.45;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}
+#sobre.s4 .env{transform:translateY(22%)}
+.env-back{position:absolute;inset:0;border-radius:6px;background:#d9cbb0 var(--papel);box-shadow:0 40px 70px #0008,0 4px 12px #0004}
+.carta{position:absolute;left:5%;right:5%;bottom:5%;height:90%;border-radius:4px;background:#fffcf5 var(--papel);box-shadow:0 2px 8px #0002;display:grid;place-items:center;align-content:center;text-align:center;padding:12px;transition:transform 1.2s cubic-bezier(.3,.7,.2,1);z-index:2;overflow:hidden}
+.carta svg.ramo-c{position:absolute;width:78%;top:-10%;left:-14%;transform:rotate(-8deg)}
+.carta svg.ramo-c2{position:absolute;width:62%;bottom:-16%;right:-12%;transform:rotate(172deg)}
+.carta .nom{font:clamp(30px,8vw,44px)/1 "Pinyon Script",cursive;color:var(--olive);position:relative}
+.carta .fch{font-size:12px;letter-spacing:.3em;color:var(--gold);margin-top:8px;position:relative}
+#sobre.s4 .carta{transform:translateY(-78%)}
+.bolsa{position:absolute;inset:0;z-index:3;border-radius:6px;pointer-events:none}
+.bolsa::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#f1e8d6,#e8dcc4) ,var(--papel);background-blend-mode:multiply;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);filter:drop-shadow(0 -2px 3px #0002)}
+.bolsa::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(to top right,transparent calc(50% - 1px),#c9b89a 50%,transparent calc(50% + 1px)) left bottom/50.2% 100% no-repeat,linear-gradient(to top left,transparent calc(50% - 1px),#c9b89a 50%,transparent calc(50% + 1px)) right bottom/50.2% 100% no-repeat;opacity:.7;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.bolsa svg{position:absolute;width:52%;left:-8%;bottom:-12%;transform:rotate(-6deg);filter:drop-shadow(0 4px 6px #0003)}
+.bolsa svg.b2{width:34%;left:auto;right:-6%;bottom:-8%;transform:scaleX(-1) rotate(-12deg)}
+.flap{position:absolute;left:0;right:0;top:0;height:60%;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.4,.1,.3,1);z-index:4}
+.flap div{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden}
+.flap .fuera{background:linear-gradient(180deg,#f3ebdb,#e6d9bf),var(--papel);background-blend-mode:multiply}
+.flap .dentro{transform:rotateX(180deg);background:radial-gradient(circle at 50% 0,#56684d,#33432f 70%)}
+.flap .dentro::after{content:"";position:absolute;inset:6%;clip-path:polygon(0 0,100% 0,50% 100%);background:repeating-radial-gradient(circle at 50% -20%,transparent 0 10px,#e8d9bd22 10px 11px)}
+.flap-sombra{position:absolute;left:0;right:0;top:0;height:60%;clip-path:polygon(0 0,100% 0,50% 100%);filter:blur(4px);background:#0003;z-index:3;transform:translateY(5px);transition:opacity .4s}
+#sobre.s2 .flap{transform:rotateX(180deg)}
+#sobre.s2 .flap-sombra{opacity:0}
+#sobre.s3 .flap{z-index:1}
+.sello{position:absolute;left:50%;top:60%;width:92px;height:92px;margin:-46px 0 0 -46px;z-index:5;transition:opacity .4s .5s}
+.sello span{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 32%,#d9a066,#9a6a33 55%,#6f4a22);box-shadow:0 5px 12px #0006,inset 0 0 0 6px #00000022,inset 0 0 0 9px #ffffff18;display:grid;place-items:center;color:#fbefd6;font:36px/1 "Pinyon Script",cursive;text-shadow:0 1px 1px #0005;transition:transform .7s cubic-bezier(.5,0,.7,1),opacity .7s}
+.sello .a{clip-path:polygon(0 0,52% 0,44% 30%,56% 52%,46% 75%,52% 100%,0 100%)}
+.sello .b{clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,46% 75%,56% 52%,44% 30%)}
+#sobre.s1 .sello .a{transform:translate(-26px,40px) rotate(-38deg);opacity:0}
+#sobre.s1 .sello .b{transform:translate(26px,44px) rotate(34deg);opacity:0}
+.para{margin-top:28px;text-align:center;color:#e7dcc2;font:20px "Cormorant Garamond",serif;transition:opacity .5s}
+.para small{display:block;font:13px Jost,sans-serif;color:#bfb399;letter-spacing:.08em;margin-top:2px}
+#sobre.s1 .para{opacity:0}
+.abrir{margin:22px auto 0;display:flex;align-items:center;gap:10px;background:#e8d9bd;border:0;color:var(--olive);padding:13px 28px;border-radius:40px;font-size:15px;letter-spacing:.08em;min-height:46px;box-shadow:0 8px 20px #0004;transition:opacity .4s,transform .2s}
+.abrir:hover{transform:translateY(-2px)}
+.abrir svg{width:20px;height:20px}
+.chispas{position:absolute;inset:0;pointer-events:none}
+.chispas i{position:absolute;width:6px;height:6px;border-radius:50%;background:#f1dfb5;opacity:0;animation:chispa 3.2s ease-in-out infinite}
+@keyframes chispa{0%,100%{opacity:0;transform:translateY(0) scale(.4)}50%{opacity:.85;transform:translateY(-18px) scale(1)}}
+.petalo{position:fixed;top:-30px;width:16px;height:12px;border-radius:70% 10% 70% 10%;background:linear-gradient(135deg,#ffffff,#efe7d8);box-shadow:0 1px 3px #3b3a2c40;z-index:60;pointer-events:none;animation:caer linear forwards}
+@keyframes caer{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.2}}
+
+/* ---------- Invitación ---------- */
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;background:var(--olive);color:#f4ecdc;position:relative;overflow:hidden}
+.hero-foto{position:absolute;inset:0}
+.hero-foto img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(#1f291dcc,#1f291d55 40%,#1f291dee)}
+.hero .fl{position:absolute;width:min(420px,62vw);pointer-events:none;z-index:1;filter:drop-shadow(0 8px 10px #0004)}
+.hero .fl.tl{top:-4%;left:-10%;transform:rotate(12deg)}
+.hero .fl.br{bottom:4%;right:-12%;transform:rotate(192deg)}
+.hero-in{position:relative;z-index:2;align-self:center;text-align:center;padding:70px 20px 20px}
+.hero-in .pre{font:italic clamp(19px,3.4vw,24px) "Cormorant Garamond",serif;max-width:520px;margin:0 auto 14px;color:#e8dcc4}
+.hero svg.anillos{width:72px;height:54px;color:var(--gold2);margin-bottom:6px}
+.hero h1{color:#fbf5e8;font:400 clamp(58px,13vw,118px)/1 "Pinyon Script",cursive}
+.hero h1 span{display:block;font:500 .32em "Cormorant Garamond",serif;margin:.1em 0;color:var(--gold2)}
+.casamos{margin-top:18px;font-size:15px;letter-spacing:.32em;color:var(--gold2)}
+.fecha-hero{margin-top:22px;display:flex;justify-content:center;align-items:center;gap:18px;font:22px "Cormorant Garamond",serif}
+.fecha-hero b{font-size:52px;font-weight:500;line-height:1}
+.fecha-hero i{width:1px;height:46px;background:#e8d9bd88}
+.para-fam{margin-top:20px;font-size:15px;color:#e8dcc4}
+.flecha{position:relative;z-index:2;text-align:center;padding:0 0 26px;font-size:13px;letter-spacing:.2em;color:#d9cdb3;text-decoration:none;display:block}
+.flecha::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:#d9cdb3;animation:bajar 2s infinite}
+@keyframes bajar{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+section{padding:clamp(64px,10vw,110px) 20px;text-align:center;position:relative}
+.w{max-width:1100px;margin:0 auto}
+.n{max-width:640px;margin:0 auto}
+.eyebrow{font:34px "Pinyon Script",cursive;color:var(--gold);margin-bottom:4px}
+.lead{font-size:17px;color:var(--mute);margin-top:14px}
+.div-flor{display:block;width:180px;margin:0 auto 10px}
+.esq{position:absolute;width:min(260px,40vw);pointer-events:none;opacity:.95}
+.esq.r{right:-40px;top:-30px;transform:rotate(200deg)}
+.esq.l{left:-50px;bottom:-30px;transform:rotate(15deg)}
+
+.cuenta{background:var(--paper) var(--papel);overflow:hidden}
+.reloj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:560px;margin:34px auto 0;position:relative}
+.reloj div{border:1px solid var(--line);border-radius:999px 999px 18px 18px;padding:24px 4px 14px;background:#fff}
+.reloj b{display:block;font:500 clamp(34px,7vw,52px)/1 "Cormorant Garamond",serif;color:var(--olive)}
+.reloj span{font-size:13px;color:var(--mute)}
+
+.foto{position:relative;overflow:hidden;border-radius:18px;background:var(--sage2)}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+.foto .ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:var(--olive2);background:linear-gradient(135deg,#e9eee1,#dfe6d4)}
+.foto .ph svg{width:46px;height:46px;opacity:.7}
+.foto .ph span{font-size:14px}
+.foto.tiene .ph{display:none}
+.marco{position:relative;max-width:760px;margin:0 auto}
+.marco .foto{aspect-ratio:4/5;border-radius:220px 220px 18px 18px;border:8px solid #fff;box-shadow:0 20px 40px #2f3c2b22}
+@media(min-width:720px){.marco .foto{aspect-ratio:16/11}}
+.marco svg.f1{position:absolute;width:min(300px,52vw);left:-8%;top:-8%;transform:rotate(-14deg);z-index:1;filter:drop-shadow(0 6px 8px #0003)}
+.marco svg.f2{position:absolute;width:min(240px,42vw);right:-6%;bottom:-8%;transform:rotate(168deg);z-index:1;filter:drop-shadow(0 6px 8px #0003)}
+
+.padres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+.padres h3{font:400 18px Jost,sans-serif;color:var(--gold);letter-spacing:.05em;margin-bottom:8px}
+.padres p{font:23px/1.3 "Cormorant Garamond",serif;color:var(--olive)}
+@media(max-width:560px){.padres{grid-template-columns:1fr}}
+
+.lugares{background:var(--olive);color:#efe6d3}
+.lugares h2{color:#fbf5e8}
+.lugares .eyebrow{color:var(--gold2)}
+.lug-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px;text-align:left}
+@media(max-width:760px){.lug-grid{grid-template-columns:1fr}}
+.lug{background:#fffdf8 var(--papel);color:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.lug .foto{border-radius:0;aspect-ratio:16/10}
+.lug-in{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lug-in svg.ico{width:48px;height:48px;margin-top:-50px;background:#fffdf8;border-radius:50%;padding:8px;box-shadow:0 4px 10px #0002;position:relative}
+.lug-in .tipo{font-size:14px;color:var(--gold);letter-spacing:.08em}
+.lug-in h3{font-size:30px}
+.lug-in .cuando{font-weight:500;color:var(--olive)}
+.lug-in .dir{color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:40px;border:1px solid var(--olive);background:var(--olive);color:#fbf5e8;text-decoration:none;font-size:15px;letter-spacing:.03em;transition:background .2s,color .2s}
+.btn:hover{background:var(--olive2)}
+.btn.sec{background:transparent;color:var(--olive)}
+.btn.sec:hover{background:var(--sage2)}
+.btn:disabled{opacity:.5;cursor:default}
+.lug-in .btn{margin-top:auto;align-self:flex-start}
+
+.galeria{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 14px;margin:36px -20px 0;scrollbar-width:thin}
+.galeria .foto{flex:0 0 min(78vw,340px);aspect-ratio:3/4;scroll-snap-align:center;border:6px solid #fff;box-shadow:0 10px 24px #2f3c2b1c}
+.galeria .foto:nth-child(odd){transform:rotate(-1.2deg)}.galeria .foto:nth-child(even){transform:rotate(1.2deg)}
+.gal-nav{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.gal-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--olive);font-size:20px}
+
+.vestimenta{background:var(--paper) var(--papel);overflow:hidden}
+.vest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:34px;text-align:left;position:relative}
+@media(max-width:640px){.vest{grid-template-columns:1fr}}
+.vest>div{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff;display:grid;grid-template-columns:56px 1fr;gap:4px 14px;align-items:start}
+.vest svg.ico{width:56px;height:56px;grid-row:span 2}
+.vest h3{font-size:24px}
+.vest ul{margin:0;padding-left:18px;color:var(--mute)}
+.vest li{margin:4px 0}
+.formal{display:inline-block;margin-top:16px;font:500 30px "Cormorant Garamond",serif;color:var(--olive);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.nota-p{font-size:14px;color:var(--mute);margin-top:8px}
+
+.tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+@media(max-width:860px){.tips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.tips{grid-template-columns:1fr}}
+.tip{padding:28px 18px;border-radius:120px 120px 18px 18px;background:#fff;border:1px solid var(--line)}
+.tip svg.ico{width:48px;height:48px;margin-bottom:10px}
+.tip h3{font-size:23px;margin-bottom:6px}
+.tip p{font-size:15px;color:var(--mute)}
+
+.rsvp{background:var(--sage2);overflow:hidden}
+.card{background:var(--paper) var(--papel);border-radius:22px;padding:clamp(24px,5vw,40px);max-width:640px;margin:34px auto 0;box-shadow:0 18px 40px #2f3c2b14;text-align:left;position:relative}
+.card h3{font-size:30px;text-align:center}
+.card .sub{text-align:center;color:var(--mute);margin-top:6px}
+.campo{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+.campo label{font-size:14px;color:var(--mute)}
+.campo input,.campo select,.campo textarea{border:1px solid #d9cfbc;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+.campo textarea{min-height:90px;resize:vertical}
+.codigo-in{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-size:22px!important}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.opc{border:1px solid #d9cfbc;border-radius:16px;padding:16px;background:#fff;text-align:center;color:var(--olive);min-height:56px;font-size:16px}
+.opc[aria-pressed=true]{border-color:var(--olive);background:var(--olive);color:#fbf5e8}
+.acciones{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.err{color:var(--red);font-size:15px;text-align:center;margin-top:12px;min-height:1em}
+.ok-ico{width:58px;height:58px;margin:0 auto 12px;display:block;color:var(--green)}
+.bloque{margin-top:26px;border-top:1px solid var(--line);padding-top:24px;text-align:center}
+.bloque .lbl{font-size:14px;letter-spacing:.08em;color:var(--gold)}
+.bloque .num{font:500 64px/1 "Cormorant Garamond",serif;color:var(--olive);margin:6px 0}
+.mesas-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:14px}
+.mesas-mini>div{width:190px}
+.qr-pase{width:220px;margin:14px auto 0;background:#fff;border-radius:18px;padding:16px;border:1px solid var(--line);box-shadow:0 8px 20px #2f3c2b14}
+.qr-pase .qr{width:100%;aspect-ratio:1;display:grid;place-items:center}
+.qr-pase .qr img,.qr-pase .qr canvas{width:100%!important;height:auto!important}
+.qr-pase b{display:block;margin-top:8px;letter-spacing:.3em;color:var(--olive);font-weight:500}
+.link-btn{background:none;border:0;color:var(--olive);text-decoration:underline;min-height:44px;padding:0 6px;font-size:15px}
+.aviso{background:#fff3df;border:1px solid #edd5a6;border-radius:14px;padding:12px 14px;color:#6d5521;font-size:15px;text-align:center;margin-top:14px}
+
+/* Mesa redonda grande */
+.mesa{position:relative;width:100%;aspect-ratio:1}
+.mesa .tabla{position:absolute;inset:22%;border-radius:50%;background:#fbf7ee;border:1px solid var(--line);display:grid;place-items:center;align-content:center;text-align:center}
+.mesa .tabla small{font-size:11px;letter-spacing:.12em;color:var(--mute)}
+.mesa .tabla b{font:italic 500 26px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.sil{position:absolute;width:17%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid #dcdcd6;background:#f4f4f1;color:#9a998f;display:grid;place-items:center;font-size:12px;font-weight:500;padding:0}
+.sil.asig{background:var(--green);border-color:#258257;color:#fff}
+.sil.pend{background:var(--amber);border-color:#b98320;color:#fff}
+.sil.lib{background:var(--red);border-color:#b22a40;color:#fff}
+.sil.lleg{background:var(--blue);border-color:#2953ad;color:#fff}
+.sil.mia{background:var(--gold);border-color:#8e6a35;color:#fff;box-shadow:0 0 0 4px #a8844f44}
+.sil svg{width:58%;height:58%}
+
+/* Mapa del salón */
+.tu-lugar{background:var(--paper) var(--papel);overflow:hidden}
+.tu-lugar h2{font-size:clamp(44px,9vw,70px)}
+.ancho-lugar{max-width:640px}
+.btn-lugar{margin-top:22px;font:500 14px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);background:#f4ecdc;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;box-shadow:0 8px 22px #0003}
+.btn-lugar:hover{background:#fff}
+.mt.tuya::after{content:"Tú";position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:var(--olive);color:#fff;font:600 11px Jost,sans-serif;letter-spacing:.08em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pasos-lugar{list-style:none;padding:0;margin:18px 0 0;text-align:left;display:grid;gap:8px;font-size:15px;color:#5d5c51}
+.pasos-lugar li{display:flex;gap:10px;align-items:flex-start}.pasos-lugar b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--sage2);color:var(--olive);display:grid;place-items:center;font-weight:500;font-size:13px}
+.salon{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,2fr);gap:10px;background:#fbf8f1;border:1px solid #ece3cf;border-radius:18px;padding:12px}
+.salon .lado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start}
+.salon .centro{display:flex;flex-direction:column;gap:10px}
+.salon .novios{border:1px solid #e1d3b4;background:#fff;border-radius:10px;padding:8px 4px;text-align:center;font:italic 15px "Cormorant Garamond",serif;color:var(--gold)}
+.salon .pista{flex:1;min-height:120px;border-radius:12px;background:repeating-linear-gradient(45deg,#efe6d2,#efe6d2 10px,#f6efe0 10px,#f6efe0 20px);display:grid;place-items:center;text-align:center;font:italic 16px "Cormorant Garamond",serif;color:#9a8460}
+.salon .entrada{grid-column:1/-1;text-align:center;font-size:12px;letter-spacing:.2em;color:#a99f88;border-top:2px dashed #e0d5bd;padding-top:6px}
+.mt{display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:none;position:relative}
+.mt svg{width:100%;height:100%;display:block;overflow:visible}
+.mt .t{fill:#fff;stroke:#d8cfbd}
+.mt .tn{font:600 22px Jost,sans-serif;fill:#8a8270;text-anchor:middle;dominant-baseline:central}
+.mt .d{fill:#e5e2d9}
+.mt .d.asig{fill:var(--green)}.mt .d.pend{fill:var(--amber)}.mt .d.lib{fill:var(--red)}.mt .d.lleg{fill:var(--blue)}.mt .d.mia{fill:var(--gold)}
+.mt.llena .t{fill:#e7f5ed;stroke:#9fd3b6}
+.mt.llegada .t{fill:#e5edfc;stroke:#9bb5ec}
+.mt.tuya .t{fill:var(--gold);stroke:#8e6a35}.mt.tuya .tn{fill:#fff}
+.mt.tuya{animation:latir 1.8s ease-in-out infinite}
+@keyframes latir{50%{transform:scale(1.08)}}
+.mt.activa .t{stroke:var(--olive);stroke-width:4}
+button.mt{cursor:pointer;border-radius:50%}
+button.mt:hover .t{stroke:var(--gold);stroke-width:3}
+.salon.chico .tn{font-size:24px}
+@media(max-width:560px){.salon{padding:8px;gap:6px}.salon .lado{gap:3px}.salon .pista,.salon .novios{font-size:12px}}
+
+.regalos{background:var(--paper) var(--papel)}
+.qr-album{width:200px;height:200px;margin:24px auto 0;background:#fff;border-radius:16px;padding:14px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px}
+.qr-album img,.qr-album canvas{width:100%!important;height:auto!important}
+.pend-txt{color:var(--mute);font-style:italic;margin-top:12px}
+
+.despedida{background:var(--olive);color:#efe6d3;padding-block:clamp(90px,12vw,150px);overflow:hidden}
+.despedida h2{color:#fbf5e8;font:400 clamp(54px,11vw,96px) "Pinyon Script",cursive}
+.despedida p{font:italic 22px "Cormorant Garamond",serif;max-width:520px;margin:16px auto 0;color:#e3d7bf}
+.despedida .firma{margin-top:28px;font:14px Jost,sans-serif;letter-spacing:.2em;color:var(--gold2)}
+.despedida .fl{position:absolute;width:min(360px,56vw);opacity:.95}
+.despedida .fl.a{top:-20px;left:-60px;transform:rotate(20deg)}
+.despedida .fl.b{bottom:-30px;right:-60px;transform:rotate(195deg)}
+.pie-admin{display:block;text-align:center;padding:14px;font-size:13px;color:#8f9f7f;background:#1f291d;text-decoration:none}
+
+.rev{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.flecha::after,.chispas i,.mt.tuya{animation:none}#sobre,.flap,.sello span,.carta,.env{transition:none}}
+
+/* ---------- Panel de admin ---------- */
+#admin{min-height:100vh;background:#f3f1ec;text-align:left}
+.adm-top{background:var(--olive);color:#f4ecdc;padding:16px 20px}
+.adm-top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.adm-top h1{color:#fbf5e8;font-size:26px}
+.adm-top small{color:#cfc4ab;font-size:14px}
+.adm-top button{background:none;border:1px solid #e8d9bd66;color:#f4ecdc;border-radius:30px;padding:8px 16px;min-height:44px}
+.adm-main{padding:20px}
+.demo{background:#fff6df;border:1px solid #edd9a6;color:#6d5521;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:980px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:#fff;border-radius:14px;padding:12px 14px;border:1px solid #e7e2d8}
+.stat b{display:block;font:500 32px/1.1 "Cormorant Garamond",serif;color:var(--olive)}
+.stat span{font-size:13px;color:var(--mute)}
+.stat .bar{height:6px;border-radius:6px;background:#eee9df;margin-top:8px;overflow:hidden}
+.stat .bar i{display:block;height:100%;background:var(--green)}
+.tabs{display:flex;gap:4px;margin:22px 0 14px;border-bottom:1px solid #e1dbcf;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;color:var(--mute);font-size:16px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--olive);border-color:var(--gold);font-weight:500}
+.panel{background:#fff;border-radius:16px;border:1px solid #e7e2d8;padding:18px}
+.fila-form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.fila-form .campo{margin-top:0;flex:1 1 200px}
+.fila-form .campo.chico{flex:0 1 110px}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+.check input{width:20px;height:20px}
+.reconf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#f7f4ec;border:1px solid #ebe3d2;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.reconf b{font-weight:500;color:var(--olive)}
+.reconf p{font-size:14px;color:var(--mute)}
+.reconf.on{background:#fff3df;border-color:#edd5a6}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px;align-items:flex-end}
+.filtros .campo{margin:0;flex:1 1 220px;max-width:320px}
+.filtro{border:1px solid #ddd7ca;background:#fff;border-radius:20px;padding:6px 14px;min-height:40px;font-size:14px;color:var(--mute)}
+.filtro[aria-pressed=true]{background:var(--olive);color:#fff;border-color:var(--olive)}
+.tabla-inv{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.tabla-inv th{font-weight:500;color:var(--mute);font-size:13px;text-align:left;padding:8px;border-bottom:1px solid #eee}
+.tabla-inv td{padding:10px 8px;border-bottom:1px solid #f1efe9;vertical-align:middle}
+.chip{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;white-space:nowrap;margin:1px 0}
+.chip.confirmado{background:#e2f4ea;color:#1f7a4f}.chip.pendiente{background:#fdf1d8;color:#8b6316}.chip.no{background:#fbe3e7;color:#a5243a}.chip.espera{background:#ece9f7;color:#4d4386}.chip.lleg{background:#e3ebfb;color:#2953ad}.chip.si{background:#e2f4ea;color:#1f7a4f}.chip.falta{background:#fff;border:1px dashed #d79a2b;color:#8b6316}
+.mini-btns{display:flex;gap:6px;flex-wrap:wrap}
+.mini{border:1px solid #ddd7ca;background:#fff;color:var(--olive);border-radius:20px;padding:6px 12px;min-height:38px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.mini.peligro{color:var(--red);border-color:#f0c3cb}
+.mini.peligro.seguro{background:var(--red);color:#fff}
+.mini.prim{background:var(--olive);color:#fff;border-color:var(--olive)}
+@media(max-width:700px){.tabla-inv thead{display:none}.tabla-inv tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid #eee}.tabla-inv td{border:0;padding:2px 0}.tabla-inv td.acc{grid-column:1/-1}}
+
+.mesas-wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.mesas-wrap{grid-template-columns:1fr}}
+.por-acomodar{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media(max-width:900px){.por-acomodar{position:static;max-height:260px}}
+.por-acomodar h3{font-size:22px}
+.por-acomodar p{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.fam-sel{display:flex;flex-direction:column;gap:6px}
+.fam-sel button{text-align:left;border:1px solid #e3ddd1;background:#fff;border-radius:12px;padding:10px 12px;min-height:48px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:15px;color:var(--ink)}
+.fam-sel button[aria-pressed=true]{border-color:var(--olive);background:var(--olive);color:#fff}
+.fam-sel button small{font-size:12px;opacity:.8;white-space:nowrap}
+.guia{font-size:14px;color:var(--olive);background:#eef3e9;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);padding:10px 14px;background:#fbf8f1;border:1px solid #efe6d1;border-radius:14px;margin-bottom:12px}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.lista-mesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
+.lm{background:#fff;border:1px solid #ece7dc;border-radius:14px;padding:10px 12px;font-size:13px;text-align:left;cursor:pointer}
+.lm:hover{border-color:var(--gold)}
+.lm b{display:block;font:500 18px "Cormorant Garamond",serif;color:var(--olive);margin-bottom:4px}
+.lm div{border-radius:6px;padding:2px 6px;margin:2px 0;background:#ebf7f0;color:#1d6b46}
+.lm div.pend{background:#fdf3dc;color:#7d5a14}.lm div.lib{background:#fdebee;color:var(--red);text-decoration:line-through}.lm div.lleg{background:#e5edfc;color:#2953ad}
+.lm em{color:#aaa}
+.detalle{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:600px){.detalle{grid-template-columns:1fr}.detalle .mesa{max-width:240px;margin:0 auto}}
+.detalle .asig div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f1ede4;font-size:14px}
+.modal{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:80;padding:16px;overflow:auto}
+.modal .card{margin:0;width:min(560px,100%)}
+.modal .card.ancho{width:min(760px,100%)}
+.cerrar-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#f1ece2;color:var(--olive);font-size:22px}
+.recep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.recep{grid-template-columns:1fr}}
+#lector{width:100%;max-width:420px;margin:12px auto 0;border-radius:14px;overflow:hidden;background:#111}
+#lector video{border-radius:14px}
+.res-llegada{margin-top:14px;border:1px solid #e3ddd1;border-radius:16px;padding:16px;background:#fbf8f1}
+.res-llegada h3{font-size:26px}
+.contador{display:flex;align-items:center;gap:12px;margin-top:12px}
+.contador button{width:46px;height:46px;border-radius:50%;border:1px solid #d9cfbc;background:#fff;font-size:22px;color:var(--olive)}
+.contador b{font:500 34px "Cormorant Garamond",serif;min-width:40px;text-align:center}
+.lleg-lista div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f1ede4;font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#2a2a24;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:90;max-width:92vw;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.login{max-width:400px;margin:12vh auto 0;padding:0 20px}
+.link-campo{font-size:14px!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <radialGradient id="gRosa" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#cfc8b8"/><stop offset=".45" stop-color="#f3f0e9"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+  <radialGradient id="gCrema" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#d3bb92"/><stop offset=".55" stop-color="#f4ead8"/><stop offset="1" stop-color="#fffbf2"/></radialGradient>
+  <radialGradient id="gDurazno" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#d9c3bc"/><stop offset=".55" stop-color="#f5ece8"/><stop offset="1" stop-color="#fffdfc"/></radialGradient>
+  <radialGradient id="gPerla" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#b9c4ad"/><stop offset=".5" stop-color="#eef1e8"/><stop offset="1" stop-color="#fdfefb"/></radialGradient>
+  <filter id="sombraFlor" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.6" flood-color="#3b3a2c" flood-opacity=".28"/></filter>
+  <linearGradient id="gHoja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7b79a"/><stop offset="1" stop-color="#5b7552"/></linearGradient>
+  <linearGradient id="gHoja2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7f9a86"/><stop offset="1" stop-color="#c3d0bd"/></linearGradient>
+  <symbol id="petalos" viewBox="-50 -50 100 100">
+    <g stroke-width=".7" stroke-opacity=".55">
+      <circle cx="0" cy="-22" r="24"/><circle cx="21" cy="-7" r="24"/><circle cx="13" cy="18" r="24"/><circle cx="-13" cy="18" r="24"/><circle cx="-21" cy="-7" r="24"/>
+      <circle cx="9" cy="-11" r="16"/><circle cx="12" cy="7" r="16"/><circle cx="-3" cy="14" r="16"/><circle cx="-14" cy="1" r="16"/><circle cx="-4" cy="-14" r="16"/>
+      <circle cx="4" cy="-4" r="9"/><circle cx="-4" cy="3" r="9"/><circle cx="3" cy="5" r="7"/>
+    </g>
+    <path d="M-3 0c0-4 6-5 7-1s-3 7-7 5-5-8 1-10 11 2 10 8" fill="none" stroke-width="1.2" stroke-opacity=".7"/>
+  </symbol>
+  <symbol id="rosa" viewBox="-50 -50 100 100"><use href="#petalos" x="-50" y="-50" width="100" height="100" fill="url(#gRosa)" stroke="#b3ab9a"/></symbol>
+  <symbol id="crema" viewBox="-50 -50 100 100"><use href="#petalos" x="-50" y="-50" width="100" height="100" fill="url(#gCrema)" stroke="#b39c76"/></symbol>
+  <symbol id="perla" viewBox="-50 -50 100 100"><use href="#petalos" x="-50" y="-50" width="100" height="100" fill="url(#gPerla)" stroke="#a4ae98"/></symbol>
+  <symbol id="durazno" viewBox="-50 -50 100 100"><use href="#petalos" x="-50" y="-50" width="100" height="100" fill="url(#gDurazno)" stroke="#bba49d"/></symbol>
+  <symbol id="hoja" viewBox="0 0 40 16"><path d="M0 8C10-2 30-2 40 8 30 18 10 18 0 8Z" fill="url(#gHoja)"/><path d="M2 8H36" stroke="#3f5a3a" stroke-width=".7" opacity=".45"/></symbol>
+  <symbol id="euca" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="url(#gHoja2)"/><path d="M10 2v16" stroke="#5f7a66" stroke-width=".5" opacity=".5"/></symbol>
+  <symbol id="ramo" viewBox="0 0 300 170">
+    <g fill="none" stroke="#6c8562" stroke-width="1.6" stroke-linecap="round"><path d="M8 150C60 120 110 100 160 90S250 60 292 22"/><path d="M90 112C80 80 60 60 30 52"/><path d="M200 78c10-24 30-40 58-46"/><path d="M150 92c-6 26-4 48 6 68"/></g>
+    <use href="#hoja" x="20" y="128" width="40" height="16" transform="rotate(-28 40 136)"/>
+    <use href="#hoja" x="40" y="54" width="38" height="15" transform="rotate(30 59 61)"/>
+    <use href="#hoja" x="55" y="70" width="36" height="14" transform="rotate(-150 73 77)"/>
+    <use href="#hoja" x="240" y="30" width="40" height="16" transform="rotate(-35 260 38)"/>
+    <use href="#hoja" x="248" y="52" width="34" height="14" transform="rotate(10 265 59)"/>
+    <use href="#hoja" x="150" y="130" width="36" height="14" transform="rotate(70 168 137)"/>
+    <use href="#hoja" x="128" y="140" width="34" height="13" transform="rotate(-110 145 146)"/>
+    <use href="#euca" x="22" y="44" width="14" height="14"/><use href="#euca" x="14" y="58" width="12" height="12"/><use href="#euca" x="34" y="36" width="11" height="11"/>
+    <use href="#euca" x="276" y="12" width="14" height="14"/><use href="#euca" x="284" y="30" width="11" height="11"/><use href="#euca" x="262" y="8" width="11" height="11"/>
+    <g filter="url(#sombraFlor)">
+    <use href="#perla" x="226" y="68" width="34" height="34"/>
+    <use href="#durazno" x="186" y="44" width="54" height="54"/>
+    <use href="#crema" x="70" y="78" width="62" height="62"/>
+    <use href="#perla" x="96" y="44" width="30" height="30"/>
+    <use href="#rosa" x="112" y="48" width="84" height="84"/>
+    </g>
+    <g fill="#ffffff" stroke="#bdb4a3" stroke-width=".6"><circle cx="232" cy="104" r="4"/><circle cx="238" cy="98" r="3.4"/><circle cx="226" cy="98" r="3.4"/><circle cx="62" cy="140" r="3.6"/><circle cx="68" cy="134" r="3"/><circle cx="56" cy="134" r="3"/></g>
+    <g fill="#f4ecdc" stroke="#c7b896" stroke-width=".5"><circle cx="246" cy="62" r="5"/><circle cx="168" cy="152" r="4"/><circle cx="58" cy="100" r="3.6"/></g>
+  </symbol>
+  <symbol id="icoAnillos" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="30" r="14"/><circle cx="40" cy="30" r="14"/><path d="M19 12l5-6 5 6-5 5z"/><path d="M24 17v-1"/></g></symbol>
+  <symbol id="icoIglesia" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M24 3v8M20 7h8"/><path d="M14 20l10-9 10 9v24H14z"/><path d="M6 44V28l8-6M42 44V28l-8-6"/><path d="M20 44v-9a4 4 0 0 1 8 0v9"/><circle cx="24" cy="23" r="3"/><path d="M3 44h42"/></g></symbol>
+  <symbol id="icoCopas" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M10 8l12 3-3 13a6 6 0 0 1-9-2z"/><path d="M14 24l-3 12M6 35l10 2"/><path d="M38 8l-12 3 3 13a6 6 0 0 0 9-2z"/><path d="M34 24l3 12M42 35l-10 2"/><path d="M24 2v4M19 4l2 3M29 4l-2 3"/></g></symbol>
+  <symbol id="icoReloj" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="24" cy="26" r="16"/><path d="M24 16v10l7 4M19 5h10M24 5v5"/></g></symbol>
+  <symbol id="icoAdultos" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 6h14l-2 14a5 5 0 0 1-10 0zM19 25v13M13 42h12"/><path d="M13 13h12"/><circle cx="36" cy="30" r="9"/><path d="M33 26v8M37 26h3v8h-3zM37 30h3"/></g></symbol>
+  <symbol id="icoCalendario" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="7" y="10" width="34" height="30" rx="4"/><path d="M7 18h34M16 6v8M32 6v8"/><path d="M24 35s-7-4-7-9a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 5-7 9-7 9z"/></g></symbol>
+  <symbol id="icoTenis" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 34V22l9-6 6 6c4 3 9 4 14 5 7 1 11 3 11 7v2H4z"/><path d="M4 38h40M14 20l3 3M18 18l3 3"/></g></symbol>
+  <symbol id="icoVestido" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M19 4v7l-3 6 4 4-9 23h26l-9-23 4-4-3-6V4"/><path d="M20 21h8"/></g></symbol>
+  <symbol id="icoTraje" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M17 4h14l8 6v34H9V10z"/><path d="M17 4l7 12 7-12M24 16v28M20 6l4 4 4-4"/><path d="M22 9l2 3 2-3"/></g></symbol>
+  <symbol id="icoRegalo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="7" y="18" width="34" height="8"/><path d="M10 26v16h28V26M24 18v24"/><path d="M24 18c-3-8-12-10-12-4s12 4 12 4zM24 18c3-8 12-10 12-4s-12 4-12 4z"/></g></symbol>
+  <symbol id="icoCamara" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="13" width="38" height="27" rx="4"/><circle cx="24" cy="26" r="8"/><path d="M17 13l3-5h8l3 5"/></g></symbol>
+  <symbol id="icoCorazon" viewBox="0 0 48 48"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="icoQR" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="14" height="14"/><rect x="28" y="6" width="14" height="14"/><rect x="6" y="28" width="14" height="14"/><path d="M28 28h6v6h-6zM36 36h6v6h-6zM28 40h4M40 28v4"/></g></symbol>
+</defs>
+</svg>
+<!-- ======================= INVITACIÓN ======================= -->
+<div id="invitacion">
+  <div id="sobre">
+    <div class="chispas" id="chispas"></div>
+    <div>
+      <p class="titulo">Tienes una invitación especial</p>
+      <div class="escena">
+        <div class="env">
+          <div class="env-back"></div>
+          <div class="carta">
+            <svg class="ramo-c" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+            <svg class="ramo-c2" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+            <p class="nom">Araceli &amp; José Luis</p>
+            <p class="fch">20 · 03 · 2027</p>
+          </div>
+          <div class="bolsa">
+            <svg viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+            <svg class="b2" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+          </div>
+          <div class="flap-sombra"></div>
+          <div class="flap"><div class="fuera"></div><div class="dentro"></div></div>
+          <div class="sello" aria-hidden="true"><span class="a">A&amp;J</span><span class="b">A&amp;J</span></div>
+        </div>
+      </div>
+      <p class="para"><span id="sobrePara">Araceli &amp; José Luis</span><small id="sobrePases">Sábado 20 de marzo de 2027</small></p>
+      <button class="abrir" id="btnAbrir" type="button"><svg viewBox="0 0 48 48"><use href="#icoCorazon" width="48" height="48"/></svg>Abrir invitación</button>
+    </div>
+  </div>
+
+  <header class="hero" id="inicio">
+    <div class="hero-foto foto" data-foto="fotos/portada.jpg"></div>
+    <svg class="fl tl" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+    <svg class="fl br" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+    <div class="hero-in">
+      <p class="pre rev">Uno de los días más importantes de nuestra vida ha llegado</p>
+      <svg class="anillos rev" viewBox="0 0 64 48"><use href="#icoAnillos" width="64" height="48"/></svg>
+      <h1 class="rev">Araceli<span>&amp;</span>José Luis</h1>
+      <p class="casamos rev">¡NOS CASAMOS!</p>
+      <div class="fecha-hero rev"><span>Sábado</span><i></i><b>20</b><i></i><span>Marzo 2027</span></div>
+      <p class="para-fam rev hide" id="heroFam"></p>
+      <button type="button" class="btn-lugar hide" id="heroLugar">Ver dónde me siento</button>
+    </div>
+    <a class="flecha" href="#cuenta">Desliza</a>
+  </header>
+
+  <section class="tu-lugar hide" id="tuLugar">
+    <svg class="esq l" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+    <div class="n">
+      <p class="eyebrow">Tu lugar en la fiesta</p>
+      <h2 id="lugarTitulo">Tu mesa</h2>
+      <p class="lead" id="lugarSub"></p>
+    </div>
+    <div class="card ancho-lugar" id="lugarCard"></div>
+  </section>
+
+  <section class="cuenta" id="cuenta">
+    <svg class="esq r" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+    <div class="n rev">
+      <svg class="ico" viewBox="0 0 48 48"><use href="#icoReloj" width="48" height="48"/></svg>
+      <p class="eyebrow">Tiempo que falta</p>
+      <h2>Para el gran día</h2>
+      <div class="reloj" id="reloj">
+        <div><b id="cDias">0</b><span>días</span></div>
+        <div><b id="cHoras">0</b><span>horas</span></div>
+        <div><b id="cMin">0</b><span>minutos</span></div>
+        <div><b id="cSeg">0</b><span>segundos</span></div>
+      </div>
+      <p class="lead" id="cuentaFin"></p>
+    </div>
+  </section>
+
+  <section style="padding-top:20px;background:var(--paper) var(--papel)">
+    <div class="marco rev">
+      <svg class="f1" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+      <div class="foto" data-foto="fotos/pareja.jpg" data-txt="Foto de Araceli y José Luis"></div>
+      <svg class="f2" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+    </div>
+  </section>
+
+  <section id="padres">
+    <div class="n rev">
+      <svg class="div-flor" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+      <p class="eyebrow">Con la bendición de</p>
+      <h2>Dios y nuestros padres</h2>
+      <div class="padres">
+        <div><h3>Padres de la novia</h3><p>J. Guadalupe Reyes Mondragón<br>Mariana López Pioquinto</p></div>
+        <div><h3>Padres del novio</h3><p>José Luis Sánchez Flores<br>Gloria Hernández Báez</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lugares" id="lugares">
+    <div class="w">
+      <div class="rev"><p class="eyebrow">Dónde y cuándo</p><h2>Ceremonia y recepción</h2></div>
+      <div class="lug-grid">
+        <article class="lug rev">
+          <div class="foto" data-foto="fotos/parroquia.jpg" data-txt="Foto de la Parroquia de San Fernando"></div>
+          <div class="lug-in">
+            <svg class="ico" viewBox="0 0 48 48"><use href="#icoIglesia" width="48" height="48"/></svg>
+            <span class="tipo">CEREMONIA RELIGIOSA</span>
+            <h3>Parroquia de San Fernando</h3>
+            <p class="cuando" id="horaCeremonia">Sábado 20 de marzo de 2027</p>
+            <p class="dir">Av. Jorge Jiménez Cantú, Valle Escondido y Club de Golf Valle Escondido, 52937 Cd. López Mateos, Méx.</p>
+            <a class="btn" id="mapsCeremonia" target="_blank" rel="noopener">Ver ubicación</a>
+          </div>
+        </article>
+        <article class="lug rev">
+          <div class="foto" data-foto="fotos/salon.jpg" data-txt="Foto del Jardín Piedra y Viento"></div>
+          <div class="lug-in">
+            <svg class="ico" viewBox="0 0 48 48"><use href="#icoCopas" width="48" height="48"/></svg>
+            <span class="tipo">RECEPCIÓN</span>
+            <h3>Jardín Piedra y Viento</h3>
+            <p class="cuando">Sábado 20 de marzo de 2027 · 5:00 p. m.</p>
+            <p class="dir">Jardín de eventos</p>
+            <a class="btn" id="mapsRecepcion" target="_blank" rel="noopener">Ver ubicación</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <div class="w">
+      <div class="rev"><svg class="ico" viewBox="0 0 48 48"><use href="#icoCorazon" width="48" height="48"/></svg><p class="eyebrow">Nuestra historia</p><h2>Momentos de nosotros</h2></div>
+      <div class="galeria rev" id="galeria" tabindex="0" aria-label="Galería de fotos"></div>
+      <div class="gal-nav"><button type="button" id="galPrev" aria-label="Foto anterior">‹</button><button type="button" id="galNext" aria-label="Foto siguiente">›</button></div>
+    </div>
+  </section>
+
+  <section class="vestimenta" id="vestimenta">
+    <svg class="esq l" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+    <div class="n rev">
+      <p class="eyebrow">Código de vestimenta</p>
+      <h2>Te queremos guapísimo</h2>
+      <span class="formal">Formal</span>
+    </div>
+    <div class="vest w" style="max-width:820px">
+      <div class="rev"><svg class="ico" viewBox="0 0 48 48"><use href="#icoVestido" width="48" height="48"/></svg><h3>Ellas</h3><ul><li>Vestido largo o de cóctel elegante.</li><li>El blanco, marfil y beige se los dejamos a la novia.</li><li>Tacón ancho o plataforma: la recepción es en jardín.</li></ul></div>
+      <div class="rev"><svg class="ico" viewBox="0 0 48 48"><use href="#icoTraje" width="48" height="48"/></svg><h3>Ellos</h3><ul><li>Traje completo en tono oscuro.</li><li>Camisa de vestir y corbata o moño.</li><li>Zapato formal.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="w">
+      <div class="rev"><p class="eyebrow">Para que todo salga perfecto</p><h2>Tips y notas</h2></div>
+      <div class="tips">
+        <div class="tip rev"><svg class="ico" viewBox="0 0 48 48"><use href="#icoReloj" width="48" height="48"/></svg><h3>Puntualidad</h3><p>Llega con tiempo para no perderte ningún momento.</p></div>
+        <div class="tip rev"><svg class="ico" viewBox="0 0 48 48"><use href="#icoAdultos" width="48" height="48"/></svg><h3>Solo adultos</h3><p>Queremos que disfrutes la fiesta al máximo, por eso este evento es solo para adultos.</p></div>
+        <div class="tip rev"><svg class="ico" viewBox="0 0 48 48"><use href="#icoCalendario" width="48" height="48"/></svg><h3>Confirma</h3><p>Ayúdanos confirmando tu asistencia aquí abajo.</p></div>
+        <div class="tip rev"><svg class="ico" viewBox="0 0 48 48"><use href="#icoTenis" width="48" height="48"/></svg><h3>Abrigo y tenis</h3><p>Trae un abrigo y unos tenis para más tarde. ¡Todo listo y a disfrutar!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp" id="confirmar">
+    <svg class="esq r" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+    <div class="n rev">
+      <p class="eyebrow">Confirma tu asistencia</p>
+      <h2>¿Nos acompañas?</h2>
+      <p class="lead" id="rsvpLimite"></p>
+    </div>
+    <div class="card rev" id="rsvpCard" aria-live="polite"></div>
+  </section>
+
+  <section class="regalos" id="regalos">
+    <div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
+      <div class="rev">
+        <svg class="ico" viewBox="0 0 48 48"><use href="#icoRegalo" width="48" height="48"/></svg>
+        <p class="eyebrow">Mesa de regalos</p>
+        <h2>Tu compañía es nuestro mejor regalo</h2>
+        <p class="lead">Si deseas tener un detalle con nosotros, aquí te dejamos una sugerencia.</p>
+        <div id="regalosInfo"></div>
+      </div>
+      <div class="rev">
+        <svg class="ico" viewBox="0 0 48 48"><use href="#icoCamara" width="48" height="48"/></svg>
+        <p class="eyebrow">Comparte tus fotos</p>
+        <h2>Nuestro álbum de la boda</h2>
+        <p class="lead">Escanea el código el día del evento y sube las fotos que tomes.</p>
+        <div class="qr-album" id="qrFotos"></div>
+        <div id="albumLink" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="despedida">
+    <svg class="fl a" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+    <svg class="fl b" viewBox="0 0 300 170"><use href="#ramo" width="300" height="170"/></svg>
+    <div class="n rev">
+      <svg class="ico" viewBox="0 0 64 48" style="width:72px;color:var(--gold2)"><use href="#icoAnillos" width="64" height="48"/></svg>
+      <h2>¡Te esperamos!</h2>
+      <p>Gracias por ser parte de nuestra historia. Nos hace muy felices compartir este día contigo.</p>
+      <p class="firma">ARACELI &amp; JOSÉ LUIS · 20.03.2027</p>
+    </div>
+  </section>
+  <a class="pie-admin" href="#admin">Administración</a>
+</div>
+
+<!-- ======================= PANEL DE ADMIN ======================= -->
+<div id="admin" class="hide">
+  <div class="adm-top"><div class="w"><div><h1>Panel de la boda</h1><small>Araceli &amp; José Luis · 20 de marzo de 2027</small></div><div class="mini-btns"><button type="button" id="btnVerInv">Ver invitación</button><button type="button" id="btnSalir" class="hide">Salir</button></div></div></div>
+  <div id="admLogin" class="login">
+    <div class="card">
+      <h3>Entrar al panel</h3>
+      <p class="sub">Solo para los novios y quien les ayude con el acomodo.</p>
+      <form id="formPin">
+        <div class="campo"><label for="pin">PIN de administración</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password"></div>
+        <p class="err" id="pinErr"></p>
+        <div class="acciones"><button class="btn" type="submit">Entrar</button></div>
+      </form>
+      <p class="nota-p" id="pinDemo" style="text-align:center"></p>
+    </div>
+  </div>
+  <div id="admApp" class="adm-main w hide">
+    <div class="demo hide" id="demoAviso">Modo de prueba: los invitados que ves son de ejemplo y solo se guardan en este navegador. Cuando conectemos la hoja de Google, aquí aparecerán los reales.</div>
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabInv" aria-selected="true">Invitados</button>
+      <button type="button" role="tab" id="tabMesas" aria-selected="false">Mapa de mesas</button>
+      <button type="button" role="tab" id="tabRecep" aria-selected="false">Recepción (QR)</button>
+    </div>
+
+    <div id="vistaInv" class="panel">
+      <div class="reconf" id="reconf"></div>
+      <form class="fila-form" id="formFam">
+        <div class="campo"><label for="nuevaFam">Familia o invitado</label><input id="nuevaFam" placeholder="Familia Gómez Pérez"></div>
+        <div class="campo chico"><label for="nuevosPases">Pases</label><input id="nuevosPases" type="number" min="1" max="30" value="2"></div>
+        <label class="check"><input type="checkbox" id="nuevaEspera"> Lista de espera</label>
+        <button class="btn" type="submit">Agregar</button>
+      </form>
+      <div class="filtros" id="filtros"></div>
+      <table class="tabla-inv"><thead><tr><th>Familia</th><th>Pases</th><th>Respuesta</th><th>Mesa</th><th>Acciones</th></tr></thead><tbody id="filasInv"></tbody></table>
+    </div>
+
+    <div id="vistaMesas" class="hide">
+      <div class="mesas-wrap">
+        <aside class="panel por-acomodar">
+          <h3>Por acomodar</h3>
+          <p>Elige una familia y luego toca una mesa del mapa para sentarla ahí.</p>
+          <label class="check"><input type="checkbox" id="verPend"> Incluir a quien no ha confirmado</label>
+          <div class="fam-sel" id="famSel"></div>
+        </aside>
+        <div class="panel">
+          <p class="guia" id="guia"></p>
+          <div class="leyenda"><span><i style="background:var(--green)"></i>Confirmado</span><span><i style="background:var(--amber)"></i>Falta confirmar</span><span><i style="background:var(--blue)"></i>Ya llegó</span><span><i style="background:var(--red)"></i>Liberada</span><span><i style="background:#e5e2d9"></i>Disponible</span></div>
+          <div id="mapaSalon"></div>
+          <div class="lista-mesas" id="listaMesas"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="vistaRecep" class="hide">
+      <div class="recep">
+        <div class="panel">
+          <h3>Escanear pase de entrada</h3>
+          <p class="nota-p">Pide a cada familia que muestre el QR de su invitación.</p>
+          <div class="acciones" style="justify-content:flex-start"><button type="button" class="btn" id="btnEscanear">Abrir cámara</button><button type="button" class="btn sec hide" id="btnDetener">Cerrar cámara</button></div>
+          <div id="lector" class="hide"></div>
+          <p class="err" id="camErr" style="text-align:left"></p>
+          <form class="fila-form" id="formCodigo" style="margin-top:10px">
+            <div class="campo"><label for="codManual">O escribe el código</label><input id="codManual" class="codigo-in" maxlength="6" autocomplete="off"></div>
+            <button class="btn sec" type="submit">Buscar</button>
+          </form>
+          <div id="resLlegada"></div>
+        </div>
+        <div class="panel">
+          <h3 id="llegTitulo">Llegadas</h3>
+          <div class="stat" style="margin-top:10px"><b id="llegNum">0</b><span id="llegTxt"></span><div class="bar"><i id="llegBar" style="background:var(--blue);width:0"></i></div></div>
+          <div class="lleg-lista" id="llegLista" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal hide" id="modal"><div class="card" id="modalCard"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ===== Lógica compartida (la misma en la página de prueba y en Google Apps Script) =====
+function handle(st, b, pin) {
+  var ESTADOS = ['pendiente', 'confirmado', 'no', 'espera'];
+  var ALPHA = 'ABCDFGHJKMNPQRSTUVWXYZ23456789';
+  function limpio(s, n) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n || 120); }
+  function codigo(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function fam(c) { c = codigo(c); for (var i = 0; i < st.familias.length; i++) if (st.familias[i].codigo === c) return st.familias[i]; return null; }
+  function asientosDe(c, estado) {
+    return st.asientos.filter(function (a) { return a.codigo === c && (!estado || a.estado === estado); })
+      .sort(function (x, y) { return (+x.mesa - +y.mesa) || (+x.silla - +y.silla); });
+  }
+  function silla(m, s) { for (var i = 0; i < st.asientos.length; i++) { var a = st.asientos[i]; if (+a.mesa === +m && +a.silla === +s) return i; } return -1; }
+  function pub(f) {
+    return { codigo: f.codigo, familia: f.familia, pases: +f.pases || 1, estado: f.estado, asistentes: +f.asistentes || 0,
+      reconfirmar: !!st.ajustes.reconfirmar, reconfirmo: f.reconfirmo || '', llegaron: +f.llegaron || 0,
+      asientos: asientosDe(f.codigo, 'asignado').map(function (a) { return { mesa: +a.mesa, silla: +a.silla }; }) };
+  }
+  function nuevoCodigo() {
+    for (var t = 0; t < 50; t++) { var c = ''; for (var i = 0; i < 6; i++) c += ALPHA.charAt(Math.floor(Math.random() * ALPHA.length)); if (!fam(c)) return c; }
+    throw new Error('No se pudo crear un código');
+  }
+  function ajustarSillas(f) {
+    // Si confirman menos personas de las que ya tienen sentadas, o no asisten, las sillas sobrantes quedan liberadas (rojas).
+    var lugares = asientosDe(f.codigo, 'asignado');
+    var quedan = f.estado === 'confirmado' ? (+f.asistentes || 0) : (f.estado === 'no' ? 0 : lugares.length);
+    lugares.slice(quedan).forEach(function (a) { a.estado = 'liberado'; });
+  }
+  var ahora = new Date().toISOString();
+  st.ajustes = st.ajustes || {};
+
+  if (b.action === 'familia') {
+    var f0 = fam(b.c);
+    if (!f0 || f0.estado === 'espera') throw new Error('No encontramos ese código. Revísalo e inténtalo de nuevo.');
+    return pub(f0);
+  }
+  if (b.action === 'rsvp') {
+    var f1 = fam(b.c);
+    if (!f1 || f1.estado === 'espera') throw new Error('No encontramos ese código. Revísalo e inténtalo de nuevo.');
+    var max = +f1.pases || 1;
+    f1.estado = b.asiste ? 'confirmado' : 'no';
+    f1.asistentes = b.asiste ? Math.max(1, Math.min(max, parseInt(b.asistentes, 10) || 1)) : 0;
+    if (b.mensaje != null && b.mensaje !== '') f1.mensaje = limpio(b.mensaje, 500);
+    f1.reconfirmo = st.ajustes.reconfirmar ? (b.asiste ? 'si' : 'no') : '';
+    f1.actualizado = ahora;
+    ajustarSillas(f1);
+    st._cambio = true;
+    return pub(f1);
+  }
+  if (b.action === 'admin') {
+    if (!pin || String(b.pin) !== String(pin)) throw new Error('PIN incorrecto');
+    var d = b.data || {};
+    if (b.op !== 'estado') st._cambio = true;
+    if (b.op === 'guardarFamilia') {
+      var nombre = limpio(d.familia, 80);
+      if (!nombre) throw new Error('Escribe el nombre de la familia o invitado');
+      var pases = Math.max(1, Math.min(30, parseInt(d.pases, 10) || 1));
+      var f2 = d.codigo ? fam(d.codigo) : null;
+      if (d.codigo && !f2) throw new Error('Esa familia ya no existe');
+      if (!f2) { f2 = { codigo: nuevoCodigo(), familia: nombre, pases: pases, estado: d.espera ? 'espera' : 'pendiente', asistentes: 0, mensaje: '', actualizado: ahora, reconfirmo: '', llegaron: 0, llegada: '' }; st.familias.push(f2); }
+      f2.familia = nombre; f2.pases = pases;
+      if (d.estado && ESTADOS.indexOf(d.estado) >= 0) f2.estado = d.estado;
+      if (d.reconfirmo != null) f2.reconfirmo = ['si', 'no'].indexOf(d.reconfirmo) >= 0 ? d.reconfirmo : '';
+      if (f2.estado === 'confirmado') f2.asistentes = Math.max(1, Math.min(pases, parseInt(d.asistentes, 10) || +f2.asistentes || pases));
+      else f2.asistentes = 0;
+      f2.actualizado = ahora;
+      st.asientos.forEach(function (a) { if (a.codigo === f2.codigo) a.familia = nombre; });
+      ajustarSillas(f2);
+    } else if (b.op === 'borrarFamilia') {
+      var c3 = codigo(d.codigo);
+      st.familias = st.familias.filter(function (f) { return f.codigo !== c3; });
+      st.asientos = st.asientos.filter(function (a) { return a.codigo !== c3; });
+    } else if (b.op === 'asignar') {
+      var f4 = fam(d.codigo);
+      if (!f4) throw new Error('Elige una familia de la lista');
+      var m = parseInt(d.mesa, 10), s = parseInt(d.silla, 10);
+      if (!(m > 0 && s > 0)) throw new Error('Silla no válida');
+      var i4 = silla(m, s);
+      if (i4 >= 0 && st.asientos[i4].estado === 'asignado') throw new Error('Esa silla ya está ocupada');
+      if (i4 >= 0) st.asientos.splice(i4, 1);
+      st.asientos.push({ mesa: m, silla: s, codigo: f4.codigo, familia: f4.familia, estado: 'asignado' });
+    } else if (b.op === 'mesaAgregar') {
+      // Sienta a una familia en los lugares libres o liberados de una mesa, hasta n personas.
+      var f7 = fam(d.codigo);
+      if (!f7) throw new Error('Elige una familia');
+      var m7 = parseInt(d.mesa, 10), n7 = Math.max(1, parseInt(d.n, 10) || 1), tot = Math.max(1, parseInt(d.sillas, 10) || 10), puestos = 0;
+      for (var s7 = 1; s7 <= tot && puestos < n7; s7++) {
+        var i7 = silla(m7, s7);
+        if (i7 >= 0 && st.asientos[i7].estado === 'asignado') continue;
+        if (i7 >= 0) st.asientos.splice(i7, 1);
+        st.asientos.push({ mesa: m7, silla: s7, codigo: f7.codigo, familia: f7.familia, estado: 'asignado' });
+        puestos++;
+      }
+      if (!puestos) throw new Error('Esa mesa ya está llena');
+    } else if (b.op === 'invitar') {
+      var f8 = fam(d.codigo);
+      if (f8 && f8.estado === 'espera') { f8.estado = 'pendiente'; f8.actualizado = ahora; }
+    } else if (b.op === 'llegada') {
+      var f9 = fam(d.codigo);
+      if (!f9) throw new Error('Ese QR no es de un invitado de la lista');
+      var p9 = parseInt(d.personas, 10) || 0;
+      f9.llegaron = Math.max(0, Math.min(+f9.pases || 1, p9));
+      f9.llegada = f9.llegaron ? ahora : '';
+    } else if (b.op === 'ajustes') {
+      if (d.reconfirmar != null) st.ajustes.reconfirmar = !!d.reconfirmar;
+    } else if (b.op === 'quitar') {
+      var i5 = silla(d.mesa, d.silla);
+      if (i5 >= 0) st.asientos.splice(i5, 1);
+    } else if (b.op === 'liberar') {
+      var i6 = silla(d.mesa, d.silla);
+      if (i6 >= 0) st.asientos[i6].estado = 'liberado';
+    } else if (b.op !== 'estado') {
+      throw new Error('Operación no válida');
+    }
+    return { familias: st.familias, asientos: st.asientos, ajustes: st.ajustes };
+  }
+  throw new Error('Acción no válida');
+}
+
+{
+// =================== CONFIGURACIÓN (edita aquí) ===================
+const CFG = {
+  // Pega aquí la URL de tu Apps Script (termina en /exec). Vacío = modo de prueba.
+  API_URL: 'https://script.google.com/macros/s/AKfycbzcsjlLeJ43PAPVMZdNha97-gkth4Uj8d9yH6emxdQUdr9FAPoqryG9P__MIFQCcDsc/exec',
+  // Dirección pública de la invitación (por ejemplo https://ara-y-joseluis.netlify.app). Vacío = la de esta página.
+  URL_PUBLICA: '',
+  FECHA: '2027-03-20T17:00:00-06:00',      // hora de la recepción, centro de México
+  HORA_CEREMONIA: '',                       // por ejemplo '3:30 p. m.'
+  MESAS: 20,
+  SILLAS: 10,
+  MAPS_CEREMONIA: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Parroquia de San Fernando, Av. Jorge Jiménez Cantú, Valle Escondido, 52937 Cd. López Mateos, Méx.'),
+  MAPS_RECEPCION: 'https://www.google.com/maps/search/V%C3%ADa%20Sin%20Nombre%2C%2054578%20M%C3%A9x.%2C%20M%C3%A9xico/@19.534267751705965,-99.35006998479366,17z?hl=es',
+  FECHA_LIMITE_RSVP: '',                    // por ejemplo '20 de febrero de 2027'
+  REGALOS: { texto: '', link: '', boton: 'Ver mesa de regalos' },
+  ALBUM_FOTOS: '',                          // link del álbum compartido (genera el QR)
+  GALERIA: ['fotos/galeria-1.jpg','fotos/galeria-2.jpg','fotos/galeria-3.jpg','fotos/galeria-4.jpg','fotos/galeria-5.jpg']
+};
+// ==================================================================
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl = u => /^https:\/\//.test(u || '');
+const DEMO = !CFG.API_URL;
+const sinMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+
+// ---------- Conexión con los datos ----------
+const DEMO_KEY = 'boda-aj-demo-v2', DEMO_PIN = '1234';
+function demoSeed() {
+  const f = (codigo, familia, pases, estado, asistentes, extra) => Object.assign({codigo, familia, pases, estado, asistentes, mensaje:'', actualizado:'', reconfirmo:'', llegaron:0, llegada:''}, extra || {});
+  const a = (mesa, silla, codigo, familia, estado) => ({mesa, silla, codigo, familia, estado});
+  return {
+    ajustes: {reconfirmar: false},
+    familias: [f('GZP7K2','Familia Gómez Pérez',4,'confirmado',3), f('JCM4RT','Juan Carlos y María Estela',2,'confirmado',2), f('SHB9QW','Familia Sánchez Hernández',6,'pendiente',0),
+      f('RSN3XD','Rodrigo Sánchez',1,'no',0), f('LPR8MV','Tía Lupita y Roberto',2,'confirmado',2), f('MTZ5HN','Familia Martínez Ruiz',3,'espera',0)],
+    asientos: [a(1,3,'RSN3XD','Rodrigo Sánchez','liberado'), a(2,1,'JCM4RT','Juan Carlos y María Estela','asignado'), a(2,10,'JCM4RT','Juan Carlos y María Estela','asignado'), a(3,7,'GZP7K2','Familia Gómez Pérez','asignado'), a(3,8,'GZP7K2','Familia Gómez Pérez','asignado'), a(3,9,'GZP7K2','Familia Gómez Pérez','asignado')]
+  };
+}
+let memDemo = null;
+function demoLoad() { try { const s = localStorage.getItem(DEMO_KEY); if (s) return JSON.parse(s); } catch (e) {} return memDemo ? JSON.parse(JSON.stringify(memDemo)) : demoSeed(); }
+function demoSave(st) { delete st._cambio; memDemo = st; try { localStorage.setItem(DEMO_KEY, JSON.stringify(st)); } catch (e) {} }
+async function api(body) {
+  if (DEMO) {
+    await new Promise(r => setTimeout(r, 200));
+    const st = demoLoad();
+    const data = handle(st, body, DEMO_PIN);
+    if (st._cambio) demoSave(st);
+    return JSON.parse(JSON.stringify(data));
+  }
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetch(CFG.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body), signal:ctl.signal});
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Algo salió mal');
+    return j.data;
+  } catch (e) {
+    if (e.name === 'AbortError' || e instanceof TypeError) throw new Error('No hay conexión. Inténtalo de nuevo en un momento.');
+    throw e;
+  } finally { clearTimeout(t); }
+}
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3400); }
+function linkDe(c) { const base = CFG.URL_PUBLICA ? CFG.URL_PUBLICA.replace(/\/$/, '') + '/' : location.href.split('#')[0]; return base + '#p-' + c; }
+function hacerQR(el, texto, tam) {
+  el.innerHTML = '';
+  if (window.QRCode) { try { new QRCode(el, {text: texto, width: tam, height: tam, colorDark: '#2f3c2b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M}); return; } catch (e) {} }
+  el.textContent = 'No se pudo dibujar el QR';
+}
+
+// ---------- Fotos con espacio de respaldo ----------
+const camIco = '<svg viewBox="0 0 48 48"><use href="#icoCamara" width="48" height="48"/></svg>';
+function montarFoto(el) {
+  const txt = el.dataset.txt || 'Foto';
+  el.innerHTML = '<div class="ph">' + camIco + '<span>' + esc(txt) + '</span></div>';
+  const img = new Image(); img.alt = txt; img.loading = 'lazy';
+  img.onload = () => { el.prepend(img); el.classList.add('tiene'); };
+  img.src = el.dataset.foto;
+}
+
+// ---------- Mesas ----------
+function posSilla(n, total, r) { const ang = (n - 1) * (360 / total) * Math.PI / 180; return [50 + r * Math.cos(ang), 50 + r * Math.sin(ang)]; }
+const icoOk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>';
+const icoLib = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 9h6M20 6v6"/></svg>';
+const icoLleg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>';
+function mesaHTML(num, claseDe, admin) {
+  let s = '';
+  for (let i = 1; i <= CFG.SILLAS; i++) {
+    const [x, y] = posSilla(i, CFG.SILLAS, 41), c = claseDe(i);
+    const inner = c === 'asig' || c === 'mia' ? icoOk : c === 'lib' ? icoLib : c === 'lleg' ? icoLleg : (c === 'pend' ? '…' : i);
+    s += (admin ? '<button type="button" data-m="' + num + '" data-s="' + i + '" aria-label="Mesa ' + num + ', silla ' + i + '"' : '<span') +
+      ' class="sil ' + c + '" style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%">' + inner + (admin ? '</button>' : '</span>');
+  }
+  return '<div class="mesa"><div class="tabla"><small>MESA</small><b>' + num + '</b></div>' + s + '</div>';
+}
+function mtSVG(num, claseDe) {
+  let d = '';
+  for (let i = 1; i <= CFG.SILLAS; i++) { const [x, y] = posSilla(i, CFG.SILLAS, 40); d += '<circle class="d ' + claseDe(i) + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8.5"/>'; }
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="27"/>' + d + '<text class="tn" x="50" y="51">' + num + '</text></svg>';
+}
+function salonHTML(mesaFn) {
+  const izq = [], der = [], mitad = Math.ceil(CFG.MESAS / 2);
+  for (let m = 1; m <= CFG.MESAS; m++) (m <= mitad ? izq : der).push(mesaFn(m));
+  return '<div class="salon"><div class="lado">' + izq.join('') + '</div><div class="centro"><div class="novios">Mesa de novios</div><div class="pista">Pista<br>de baile</div></div><div class="lado">' + der.join('') + '</div><div class="entrada">ENTRADA</div></div>';
+}
+
+// =================== INVITACIÓN ===================
+let codigo = '', familia = null, rsvpModo = 'ver', elige = null;
+function leerCodigo() {
+  const h = location.hash.match(/^#p-([A-Za-z0-9]{6})$/);
+  if (h) return h[1].toUpperCase();
+  try { const q = new URLSearchParams(location.search).get('c'); if (q && /^[A-Za-z0-9]{6}$/.test(q)) return q.toUpperCase(); } catch (e) {}
+  return '';
+}
+function iniciarInvitacion() {
+  $('galeria').innerHTML = CFG.GALERIA.map((s, i) => '<div class="foto" data-foto="' + esc(s) + '" data-txt="Foto ' + (i + 1) + ' de nosotros"></div>').join('');
+  document.querySelectorAll('#invitacion [data-foto]').forEach(montarFoto);
+  if (CFG.HORA_CEREMONIA) $('horaCeremonia').textContent = 'Sábado 20 de marzo de 2027 · ' + CFG.HORA_CEREMONIA;
+  okUrl(CFG.MAPS_CEREMONIA) ? $('mapsCeremonia').href = CFG.MAPS_CEREMONIA : $('mapsCeremonia').classList.add('hide');
+  okUrl(CFG.MAPS_RECEPCION) ? $('mapsRecepcion').href = CFG.MAPS_RECEPCION : $('mapsRecepcion').classList.add('hide');
+  if (CFG.FECHA_LIMITE_RSVP) $('rsvpLimite').textContent = 'Te pedimos confirmar a más tardar el ' + CFG.FECHA_LIMITE_RSVP + '.';
+  const R = CFG.REGALOS;
+  $('regalosInfo').innerHTML = (R.texto ? '<p class="lead">' + esc(R.texto) + '</p>' : '') +
+    (okUrl(R.link) ? '<p style="margin-top:20px"><a class="btn" target="_blank" rel="noopener" href="' + esc(R.link) + '">' + esc(R.boton) + '</a></p>' : (R.texto ? '' : '<p class="pend-txt">Pronto compartiremos los detalles.</p>'));
+  if (okUrl(CFG.ALBUM_FOTOS)) { hacerQR($('qrFotos'), CFG.ALBUM_FOTOS, 172); $('albumLink').innerHTML = '<a class="btn sec" target="_blank" rel="noopener" href="' + esc(CFG.ALBUM_FOTOS) + '">Abrir el álbum</a>'; }
+  else $('qrFotos').textContent = 'El código QR aparecerá aquí';
+  $('chispas').innerHTML = Array.from({length: 22}, () => '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 3).toFixed(2) + 's"></i>').join('');
+  tic(); setInterval(tic, 1000);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+  document.querySelectorAll('.rev').forEach(el => io.observe(el));
+  document.body.classList.add('cerrado');
+  $('btnAbrir').addEventListener('click', abrirSobre);
+  $('heroLugar').addEventListener('click', () => (familia && familia.estado === 'confirmado') ? irALugar() : $('confirmar').scrollIntoView({behavior: sinMov ? 'auto' : 'smooth'}));
+  $('galPrev').addEventListener('click', () => moverGal(-1));
+  $('galNext').addEventListener('click', () => moverGal(1));
+  $('galeria').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') moverGal(-1); if (e.key === 'ArrowRight') moverGal(1); });
+  codigo = leerCodigo();
+  if (codigo) cargarFamilia(); else pintarRsvp();
+}
+function abrirSobre() {
+  const s = $('sobre');
+  const fin = () => { s.classList.add('fin'); document.body.classList.remove('cerrado'); document.querySelectorAll('.hero .rev').forEach(el => el.classList.add('in')); };
+  if (sinMov) { fin(); return; }
+  s.classList.add('s1');
+  setTimeout(() => s.classList.add('s2'), 450);
+  setTimeout(() => s.classList.add('s3'), 950);
+  setTimeout(() => s.classList.add('s4'), 1250);
+  setTimeout(() => { fin(); lluviaPetalos(); }, 2700);
+}
+function lluviaPetalos() {
+  for (let i = 0; i < 26; i++) {
+    const p = document.createElement('i'); p.className = 'petalo';
+    const dur = 4 + Math.random() * 4;
+    p.style.cssText = 'left:' + (Math.random() * 100) + 'vw;animation-duration:' + dur + 's;animation-delay:' + (Math.random() * 1.5) + 's;--dx:' + (Math.random() * 160 - 80) + 'px;--r:' + (Math.random() * 720 - 360) + 'deg;filter:hue-rotate(' + (Math.random() * 30 - 15) + 'deg)';
+    document.body.appendChild(p); setTimeout(() => p.remove(), (dur + 2) * 1000);
+  }
+}
+function moverGal(d) { const g = $('galeria'), f = g.firstElementChild; if (!f) return; g.scrollBy({left: d * (f.offsetWidth + 14), behavior: 'smooth'}); }
+function tic() {
+  const ms = new Date(CFG.FECHA) - new Date();
+  if (ms <= 0) { $('reloj').classList.add('hide'); $('cuentaFin').textContent = '¡Llegó el gran día!'; return; }
+  const s = Math.floor(ms / 1000);
+  $('cDias').textContent = Math.floor(s / 86400);
+  $('cHoras').textContent = String(Math.floor(s % 86400 / 3600)).padStart(2, '0');
+  $('cMin').textContent = String(Math.floor(s % 3600 / 60)).padStart(2, '0');
+  $('cSeg').textContent = String(s % 60).padStart(2, '0');
+}
+function asientosPorMesa(F) { const pm = {}; (F.asientos || []).forEach(a => (pm[a.mesa] = pm[a.mesa] || []).push(a.silla)); return pm; }
+function mesasDe(F) { return Object.keys(asientosPorMesa(F)).map(Number).sort((a, b) => a - b); }
+function irALugar() { $('tuLugar').scrollIntoView({behavior: sinMov ? 'auto' : 'smooth', block: 'start'}); }
+function pintarLugar() {
+  const sec = $('tuLugar'), F = familia;
+  if (!F || F.estado === 'no') { sec.classList.add('hide'); $('heroLugar').classList.add('hide'); if (F) $('sobrePases').textContent = plural(F.pases, 'pase', 'pases') + ' · Sábado 20 de marzo de 2027'; return; }
+  sec.classList.remove('hide'); $('heroLugar').classList.remove('hide');
+  const pm = asientosPorMesa(F), ms = mesasDe(F), card = $('lugarCard');
+  const conf = F.estado === 'confirmado';
+  $('sobrePases').textContent = plural(F.pases, 'pase', 'pases') + (conf && ms.length ? ' · Mesa ' + ms.join(' y ') : ' · Sábado 20 de marzo de 2027');
+  if (!conf) {
+    $('heroLugar').textContent = 'Confirmar mi asistencia';
+    $('lugarTitulo').textContent = 'Primero, confírmanos';
+    $('lugarSub').textContent = 'En cuanto confirmes, aquí verás tu mesa, tus lugares en el salón y tu pase de entrada.';
+    card.innerHTML = '<div class="acciones" style="margin-top:0"><button type="button" class="btn" id="btnIrConf">Confirmar mi asistencia</button></div>';
+    $('btnIrConf').addEventListener('click', () => $('confirmar').scrollIntoView({behavior: sinMov ? 'auto' : 'smooth'}));
+    return;
+  }
+  $('heroLugar').textContent = ms.length ? 'Ver dónde me siento · Mesa ' + ms.join(' y ') : 'Ver mi pase de entrada';
+  const qr = '<div class="bloque"><p class="lbl">TU PASE DE ENTRADA</p><p class="sub">Muestra este código al llegar al salón y te llevamos a tu mesa.</p><div class="qr-pase"><div class="qr" id="qrPase"></div><b>' + esc(F.codigo) + '</b></div></div>';
+  if (!ms.length) {
+    $('lugarTitulo').textContent = 'Tu mesa';
+    $('lugarSub').textContent = 'Estamos acomodando las mesas. Vuelve a abrir esta misma invitación unos días antes de la boda y aquí verás dónde te sentarás.';
+    card.innerHTML = qr;
+  } else {
+    $('lugarTitulo').textContent = (ms.length > 1 ? 'Mesas ' : 'Mesa ') + ms.join(' y ');
+    $('lugarSub').textContent = ms.map(m => (ms.length > 1 ? 'Mesa ' + m + ': ' : '') + (pm[m].length > 1 ? 'lugares ' : 'lugar ') + pm[m].join(', ')).join(' · ');
+    card.innerHTML = '<p class="nota-p" style="text-align:center;margin:0 0 14px">Así está el salón. Tu mesa es la dorada.</p>' +
+      salonHTML(m => '<span class="mt' + (pm[m] ? ' tuya' : '') + '">' + mtSVG(m, i => pm[m] && pm[m].includes(i) ? 'mia' : '') + '</span>') +
+      '<p class="nota-p" style="text-align:center;margin:18px 0 0">Tus lugares en la mesa, en dorado:</p>' +
+      '<div class="mesas-mini">' + ms.map(m => '<div>' + mesaHTML(m, i => pm[m].includes(i) ? 'mia' : '', false) + '</div>').join('') + '</div>' +
+      '<ol class="pasos-lugar"><li><b>1</b><span>Al llegar, muestra tu QR en la entrada.</span></li><li><b>2</b><span>Busca la mesa ' + ms.join(' y ') + ' en el mapa: está marcada con "Tú".</span></li><li><b>3</b><span>Siéntate en los lugares dorados. ¡A disfrutar!</span></li></ol>' + qr;
+  }
+  hacerQR($('qrPase'), linkDe(F.codigo), 188);
+}
+const falta = F => F.estado === 'pendiente' || (F.reconfirmar && F.estado === 'confirmado' && !F.reconfirmo);
+async function cargarFamilia() {
+  $('rsvpCard').innerHTML = '<p class="sub">Buscando tu pase…</p>';
+  try {
+    familia = await api({action:'familia', c: codigo});
+    $('sobrePara').textContent = familia.familia;
+    $('sobrePases').textContent = plural(familia.pases, 'pase', 'pases') + ' · Sábado 20 de marzo de 2027';
+    $('heroFam').textContent = 'Con cariño para ' + familia.familia;
+    $('heroFam').classList.remove('hide');
+    pintarLugar();
+    rsvpModo = falta(familia) ? 'form' : 'ver';
+    elige = null;
+  } catch (e) { familia = null; codigo = ''; rsvpModo = 'ver'; $('heroFam').classList.add('hide'); pintarRsvp(e.message); return; }
+  pintarRsvp();
+}
+function pintarRsvp(error) {
+  const c = $('rsvpCard');
+  pintarLugar();
+  if (!familia) {
+    c.innerHTML = '<h3>Tu pase</h3><p class="sub">Escribe el código de 6 letras que viene en el mensaje con el que te llegó esta invitación.</p>' +
+      '<form id="fCodigo"><div class="campo"><label for="codigoIn">Código</label><input id="codigoIn" class="codigo-in" maxlength="6" autocomplete="off" autocapitalize="characters"></div>' +
+      '<p class="err">' + esc(error || '') + '</p><div class="acciones"><button class="btn" type="submit">Buscar mi pase</button></div></form>';
+    $('fCodigo').addEventListener('submit', e => { e.preventDefault(); const v = $('codigoIn').value.trim().toUpperCase(); if (v.length !== 6) { c.querySelector('.err').textContent = 'El código tiene 6 caracteres.'; return; } codigo = v; cargarFamilia(); });
+    return;
+  }
+  const F = familia;
+  if (rsvpModo === 'form') {
+    const reconf = F.reconfirmar && F.estado === 'confirmado' && !F.reconfirmo;
+    const base = F.asistentes || F.pases;
+    const opts = Array.from({length: F.pases}, (_, i) => '<option value="' + (i + 1) + '"' + (base === i + 1 ? ' selected' : '') + '>' + plural(i + 1, 'persona', 'personas') + '</option>').join('');
+    c.innerHTML = (reconf ? '<h3>¡Ya casi es la boda!</h3><p class="sub">' + esc(F.familia) + ', ¿siguen en pie para el sábado 20 de marzo? Tenían ' + plural(F.asistentes, 'lugar confirmado', 'lugares confirmados') + '. Confírmanos de nuevo para guardar sus lugares.</p>'
+        : '<h3>' + esc(F.familia) + '</h3><p class="sub">Tenemos ' + plural(F.pases, 'lugar reservado', 'lugares reservados') + ' para ti.</p>') +
+      '<div class="dos"><button type="button" class="opc" id="oSi" aria-pressed="' + (elige === true) + '">' + (reconf ? 'Sí, seguimos en pie' : 'Sí, ahí estaremos') + '</button><button type="button" class="opc" id="oNo" aria-pressed="' + (elige === false) + '">' + (reconf ? 'Ya no podremos' : 'No podremos asistir') + '</button></div>' +
+      '<form id="fRsvp" class="' + (elige === null ? 'hide' : '') + '">' +
+      (F.pases > 1 && elige ? '<div class="campo"><label for="nAsist">¿Cuántos asistirán?</label><select id="nAsist">' + opts + '</select></div>' : '') +
+      '<div class="campo"><label for="msg">Un mensaje para los novios (opcional)</label><textarea id="msg" maxlength="500"></textarea></div>' +
+      '<p class="err" id="rsvpErr">' + esc(error || '') + '</p><div class="acciones"><button class="btn" type="submit" id="btnEnviar">Enviar respuesta</button>' +
+      (!falta(F) ? '<button class="btn sec" type="button" id="btnCancelar">Cancelar</button>' : '') + '</div></form>';
+    $('oSi').addEventListener('click', () => { elige = true; pintarRsvp(); });
+    $('oNo').addEventListener('click', () => { elige = false; pintarRsvp(); });
+    if ($('btnCancelar')) $('btnCancelar').addEventListener('click', () => { rsvpModo = 'ver'; pintarRsvp(); });
+    $('fRsvp').addEventListener('submit', async e => {
+      e.preventDefault(); const b = $('btnEnviar'); b.disabled = true; b.textContent = 'Enviando…';
+      try {
+        familia = await api({action:'rsvp', c: F.codigo, asiste: elige, asistentes: elige ? +($('nAsist')?.value || 1) : 0, mensaje: $('msg').value});
+        rsvpModo = 'ver'; elige = null; pintarRsvp();
+        if (familia.estado === 'confirmado') { if (!sinMov) lluviaPetalos(); setTimeout(irALugar, 700); }
+      } catch (er) { b.disabled = false; b.textContent = 'Enviar respuesta'; $('rsvpErr').textContent = er.message; }
+    });
+    return;
+  }
+  if (F.estado === 'no') {
+    c.innerHTML = '<h3>Gracias por avisarnos</h3><p class="sub">Lamentamos que ' + esc(F.familia) + ' no pueda acompañarnos. Los llevaremos en el corazón ese día.</p>' +
+      '<div class="acciones"><button type="button" class="link-btn" id="btnCambiar">Cambiar mi respuesta</button></div>';
+  } else {
+    const ms = mesasDe(F);
+    c.innerHTML = '<svg class="ok-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="21"/><path d="M14 24l7 7 13-14"/></svg>' +
+      '<h3>¡Gracias, ' + esc(F.familia) + '!</h3><p class="sub">Confirmaste ' + plural(F.asistentes, 'persona', 'personas') + '. Te esperamos el 20 de marzo.</p>' +
+      (ms.length ? '<div class="bloque"><p class="lbl">' + (ms.length > 1 ? 'SUS MESAS' : 'SU MESA') + '</p><p class="num">' + ms.join(' y ') + '</p></div>' : '') +
+      '<div class="acciones"><button type="button" class="btn" id="btnVerLugar">' + (ms.length ? 'Ver dónde me siento' : 'Ver mi pase de entrada') + '</button><button type="button" class="link-btn" id="btnCambiar">Cambiar mi respuesta</button></div>';
+    $('btnVerLugar').addEventListener('click', irALugar);
+  }
+  $('btnCambiar').addEventListener('click', () => { rsvpModo = 'form'; elige = F.estado === 'confirmado' ? true : F.estado === 'no' ? false : null; pintarRsvp(); });
+}
+
+// =================== ADMIN ===================
+let PIN = '', S = null, tab = 'inv', famActiva = '', mesaAbierta = 0, borrarPend = '', filtro = 'todos', llegSel = '';
+const famPor = c => S.familias.find(f => f.codigo === c);
+const sentados = c => S.asientos.filter(a => a.codigo === c && a.estado === 'asignado').sort((x, y) => (x.mesa - y.mesa) || (x.silla - y.silla));
+const metaDe = f => f.estado === 'confirmado' ? +f.asistentes : +f.pases;
+const reconfOn = () => !!(S.ajustes && S.ajustes.reconfirmar);
+function claseAsiento(a) {
+  if (!a) return '';
+  if (a.estado === 'liberado') return 'lib';
+  const f = famPor(a.codigo); if (!f) return 'pend';
+  if (+f.llegaron && sentados(f.codigo).indexOf(a) < +f.llegaron) return 'lleg';
+  return f.estado === 'confirmado' ? 'asig' : 'pend';
+}
+const asientoEn = (m, s) => S.asientos.find(a => +a.mesa === m && +a.silla === s);
+function guardarPin(p) { try { p ? sessionStorage.setItem('boda-aj-pin', p) : sessionStorage.removeItem('boda-aj-pin'); } catch (e) {} }
+function iniciarAdmin() {
+  $('pinDemo').textContent = DEMO ? 'Modo de prueba: el PIN es 1234.' : '';
+  $('demoAviso').classList.toggle('hide', !DEMO);
+  $('formPin').addEventListener('submit', async e => {
+    e.preventDefault(); $('pinErr').textContent = '';
+    try { await entrar($('pin').value.trim()); } catch (er) { $('pinErr').textContent = er.message; }
+  });
+  $('btnSalir').addEventListener('click', () => { detenerCamara(); PIN = ''; S = null; guardarPin(''); $('admApp').classList.add('hide'); $('admLogin').classList.remove('hide'); $('btnSalir').classList.add('hide'); });
+  $('btnVerInv').addEventListener('click', () => { detenerCamara(); location.hash = ''; ruta(); });
+  $('tabInv').addEventListener('click', () => { tab = 'inv'; detenerCamara(); pintarAdmin(); });
+  $('tabMesas').addEventListener('click', () => { tab = 'mesas'; detenerCamara(); pintarAdmin(); });
+  $('tabRecep').addEventListener('click', () => { tab = 'recep'; pintarAdmin(); });
+  $('filtros').addEventListener('input', e => { if (e.target.id === 'buscar') pintarInv(); });
+  $('filtros').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) { filtro = b.dataset.f; pintarFiltros(); pintarInv(); } });
+  $('verPend').addEventListener('change', pintarMesas);
+  $('reconf').addEventListener('click', async e => { const b = e.target.closest('button[data-r]'); if (!b) return; const on = b.dataset.r === '1'; if (await op('ajustes', {reconfirmar: on})) toast(on ? 'Listo: los invitados confirmados verán que deben reconfirmar' : 'Reconfirmación terminada'); });
+  $('formFam').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nombre = $('nuevaFam').value.trim(); if (!nombre) { toast('Escribe el nombre de la familia'); return; }
+    const espera = $('nuevaEspera').checked;
+    if (await op('guardarFamilia', {familia: nombre, pases: $('nuevosPases').value, espera})) { $('nuevaFam').value = ''; $('nuevosPases').value = 2; $('nuevaEspera').checked = false; toast((espera ? 'En lista de espera: ' : 'Agregado: ') + nombre); }
+  });
+  $('filasInv').addEventListener('click', accionInv);
+  $('famSel').addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b) return; famActiva = famActiva === b.dataset.c ? '' : b.dataset.c; pintarMesas(); });
+  $('mapaSalon').addEventListener('click', clicSalon);
+  $('listaMesas').addEventListener('click', e => { const b = e.target.closest('[data-mesa]'); if (b) abrirMesa(+b.dataset.mesa); });
+  $('btnEscanear').addEventListener('click', abrirCamara);
+  $('btnDetener').addEventListener('click', detenerCamara);
+  $('formCodigo').addEventListener('submit', e => { e.preventDefault(); buscarLlegada($('codManual').value); });
+  $('resLlegada').addEventListener('click', clicLlegada);
+  let p = ''; try { p = sessionStorage.getItem('boda-aj-pin') || ''; } catch (e) {}
+  if (p) entrar(p).catch(() => guardarPin(''));
+}
+async function entrar(p) {
+  S = await api({action:'admin', pin: p, op:'estado'});
+  PIN = p; guardarPin(p);
+  $('admLogin').classList.add('hide'); $('admApp').classList.remove('hide'); $('btnSalir').classList.remove('hide');
+  pintarFiltros(); pintarAdmin();
+}
+let ocupado = false;
+async function op(nombre, data) {
+  if (ocupado) return false; ocupado = true; document.body.style.cursor = 'progress';
+  try { S = await api({action:'admin', pin: PIN, op: nombre, data}); pintarAdmin(); if (mesaAbierta) pintarMesaModal(); return true; }
+  catch (e) { toast(e.message); return false; }
+  finally { ocupado = false; document.body.style.cursor = ''; }
+}
+function textoWA(f) {
+  if (reconfOn() && f.estado === 'confirmado' && !f.reconfirmo)
+    return 'Hola ' + f.familia + ', ya casi es la boda de Araceli y José Luis (sábado 20 de marzo de 2027). ¿Nos confirmas de nuevo si asistirán? Solo abre tu invitación y elige tu respuesta: ' + linkDe(f.codigo);
+  return 'Hola ' + f.familia + ', con mucho cariño te invitamos a la boda de Araceli y José Luis el sábado 20 de marzo de 2027. Aquí está tu invitación con ' + plural(+f.pases, 'pase', 'pases') + ' para confirmar tu asistencia: ' + linkDe(f.codigo) + ' (tu código es ' + f.codigo + ')';
+}
+function pintarAdmin() {
+  for (const [id, t] of [['tabInv','inv'],['tabMesas','mesas'],['tabRecep','recep']]) $(id).setAttribute('aria-selected', tab === t);
+  $('vistaInv').classList.toggle('hide', tab !== 'inv'); $('vistaMesas').classList.toggle('hide', tab !== 'mesas'); $('vistaRecep').classList.toggle('hide', tab !== 'recep');
+  const F = S.familias.filter(f => f.estado !== 'espera'), pases = F.reduce((t, f) => t + (+f.pases || 0), 0);
+  const pers = F.filter(f => f.estado === 'confirmado').reduce((t, f) => t + (+f.asistentes || 0), 0);
+  const pend = F.filter(f => f.estado === 'pendiente').reduce((t, f) => t + (+f.pases || 0), 0);
+  const no = F.filter(f => f.estado === 'no').reduce((t, f) => t + (+f.pases || 0), 0);
+  const asig = S.asientos.filter(a => a.estado === 'asignado').length, lib = S.asientos.filter(a => a.estado === 'liberado').length, cap = CFG.MESAS * CFG.SILLAS;
+  const espera = S.familias.filter(f => f.estado === 'espera').reduce((t, f) => t + (+f.pases || 0), 0);
+  const st = (n, t, extra) => '<div class="stat"><b>' + n + '</b><span>' + t + '</span>' + (extra || '') + '</div>';
+  $('stats').innerHTML = st(pases, 'pases enviados · ' + plural(F.length, 'familia', 'familias')) + st(pers, 'personas confirmadas') + st(pend, 'pases sin respuesta') + st(no, 'pases que no asistirán') +
+    st(asig + '/' + cap, 'lugares asignados', '<div class="bar"><i style="width:' + Math.min(100, asig / cap * 100).toFixed(1) + '%"></i></div>') + st(lib, 'sillas liberadas · ' + espera + ' en espera');
+  if (tab === 'inv') { pintarReconf(); pintarInv(); } else if (tab === 'mesas') pintarMesas(); else pintarRecep();
+}
+function pintarReconf() {
+  const on = reconfOn(), conf = S.familias.filter(f => f.estado === 'confirmado'), ya = conf.filter(f => f.reconfirmo === 'si').length;
+  const nos = S.familias.filter(f => f.reconfirmo === 'no').length;
+  $('reconf').className = 'reconf' + (on ? ' on' : '');
+  $('reconf').innerHTML = on
+    ? '<div><b>Reconfirmación activa</b><p>' + ya + ' de ' + plural(conf.length, 'familia confirmada', 'familias confirmadas') + ' ya reconfirmaron' + (nos ? ' · ' + plural(nos, 'canceló', 'cancelaron') : '') + '. Usa el filtro "Falta reconfirmar" y mándales WhatsApp.</p></div><button type="button" class="mini" data-r="0">Terminar reconfirmación</button>'
+    : '<div><b>Reconfirmación antes de la fiesta</b><p>Cuando se acerque la boda, actívala: quienes ya confirmaron verán en su invitación que deben confirmar otra vez. Quien cancele libera sus sillas para invitar a alguien de tu lista de espera.</p></div><button type="button" class="mini prim" data-r="1">Pedir reconfirmación</button>';
+}
+const FILTROS = [['todos','Todos'],['pendiente','Sin respuesta'],['confirmado','Confirmaron'],['no','No asistirán'],['reconf','Falta reconfirmar'],['espera','Lista de espera']];
+function pintarFiltros() {
+  const q = $('buscar') ? $('buscar').value : '';
+  $('filtros').innerHTML = '<div class="campo"><label for="buscar">Buscar</label><input id="buscar" type="search" placeholder="Nombre o código"></div>' +
+    FILTROS.filter(([k]) => k !== 'reconf' || reconfOn()).map(([k, t]) => '<button type="button" class="filtro" data-f="' + k + '" aria-pressed="' + (filtro === k) + '">' + t + '</button>').join('');
+  $('buscar').value = q;
+}
+const etiqueta = {confirmado: 'Confirmó', pendiente: 'Sin respuesta', no: 'No asistirá', espera: 'En espera'};
+function pintarInv() {
+  if (filtro === 'reconf' && !reconfOn()) filtro = 'todos';
+  if ($('filtros').querySelectorAll('.filtro').length !== FILTROS.filter(([k]) => k !== 'reconf' || reconfOn()).length) pintarFiltros();
+  const q = $('buscar').value.trim().toLowerCase();
+  const pasa = f => filtro === 'todos' ? f.estado !== 'espera' : filtro === 'reconf' ? (f.estado === 'confirmado' && !f.reconfirmo) : f.estado === filtro;
+  const lista = S.familias.filter(f => pasa(f) && (!q || f.familia.toLowerCase().includes(q) || f.codigo.toLowerCase().includes(q))).slice().sort((a, b) => a.familia.localeCompare(b.familia, 'es'));
+  $('filasInv').innerHTML = lista.length ? lista.map(f => {
+    const ms = [...new Set(sentados(f.codigo).map(a => a.mesa))];
+    const chips = '<span class="chip ' + esc(f.estado) + '">' + esc(etiqueta[f.estado] || f.estado) + (f.estado === 'confirmado' ? ' · ' + esc(f.asistentes) : '') + '</span>' +
+      (reconfOn() && f.estado === 'confirmado' ? (f.reconfirmo === 'si' ? ' <span class="chip si">Reconfirmó</span>' : ' <span class="chip falta">Falta reconfirmar</span>') : '') +
+      (+f.llegaron ? ' <span class="chip lleg">Llegaron ' + esc(f.llegaron) + '</span>' : '');
+    const acc = f.estado === 'espera'
+      ? '<button type="button" class="mini prim" data-a="invitar" data-c="' + esc(f.codigo) + '">Invitar</button>'
+      : '<button type="button" class="mini" data-a="copiar" data-c="' + esc(f.codigo) + '">Copiar link</button><a class="mini" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(textoWA(f)) + '">WhatsApp</a>';
+    return '<tr><td><b style="font-weight:500">' + esc(f.familia) + '</b><br><small style="color:#999;letter-spacing:.1em">' + esc(f.codigo) + '</small>' + (f.mensaje ? '<br><small style="color:#6c6b60">“' + esc(f.mensaje) + '”</small>' : '') + '</td>' +
+      '<td>' + esc(f.pases) + '</td><td>' + chips + '</td><td>' + (ms.length ? 'Mesa ' + ms.join(', ') : '<span style="color:#aaa">—</span>') + '</td>' +
+      '<td class="acc"><div class="mini-btns">' + acc + '<button type="button" class="mini" data-a="editar" data-c="' + esc(f.codigo) + '">Editar</button>' +
+      '<button type="button" class="mini peligro' + (borrarPend === f.codigo ? ' seguro' : '') + '" data-a="borrar" data-c="' + esc(f.codigo) + '">' + (borrarPend === f.codigo ? '¿Borrar? Toca otra vez' : 'Borrar') + '</button></div></td></tr>';
+  }).join('') : '<tr><td colspan="5" style="color:#999;text-align:center;padding:24px">' + (q ? 'Nadie coincide con la búsqueda.' : filtro === 'espera' ? 'Tu lista de espera está vacía. Marca "Lista de espera" al agregar a alguien.' : 'No hay invitados en esta lista.') + '</td></tr>';
+}
+async function accionInv(e) {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const c = b.dataset.c, f = famPor(c); if (!f) return;
+  if (b.dataset.a === 'copiar') {
+    const link = linkDe(c);
+    try { await navigator.clipboard.writeText(textoWA(f)); toast('Copié el mensaje con el link de ' + f.familia); }
+    catch (er) { abrirModal('<h3>Link de ' + esc(f.familia) + '</h3><div class="campo"><label for="linkCopia">Copia este link</label><input id="linkCopia" class="link-campo" readonly value="' + esc(link) + '"></div><div class="acciones"><button class="btn" type="button" data-cerrar>Listo</button></div>'); $('linkCopia').select(); }
+  } else if (b.dataset.a === 'invitar') {
+    if (await op('invitar', {codigo: c})) toast(f.familia + ' ya está invitado. Mándale su link por WhatsApp.');
+  } else if (b.dataset.a === 'editar') {
+    abrirModal('<h3>Editar invitado</h3><form id="fEdit"><div class="campo"><label for="eNombre">Familia o invitado</label><input id="eNombre" value="' + esc(f.familia) + '"></div>' +
+      '<div class="campo"><label for="ePases">Pases</label><input id="ePases" type="number" min="1" max="30" value="' + esc(f.pases) + '"></div>' +
+      '<div class="campo"><label for="eEstado">Respuesta</label><select id="eEstado">' + ['pendiente','confirmado','no','espera'].map(s => '<option value="' + s + '"' + (f.estado === s ? ' selected' : '') + '>' + etiqueta[s] + '</option>').join('') + '</select></div>' +
+      '<div class="campo"><label for="eAsist">Personas que asistirán (si confirmó)</label><input id="eAsist" type="number" min="1" max="30" value="' + esc(f.asistentes || f.pases) + '"></div>' +
+      (reconfOn() ? '<div class="campo"><label for="eReconf">Reconfirmación</label><select id="eReconf"><option value="">Falta reconfirmar</option><option value="si"' + (f.reconfirmo === 'si' ? ' selected' : '') + '>Reconfirmó</option></select></div>' : '') +
+      '<p class="nota-p">Si alguien te confirma por teléfono, puedes registrarlo aquí.</p><div class="acciones"><button class="btn" type="submit">Guardar</button><button class="btn sec" type="button" data-cerrar>Cancelar</button></div></form>');
+    $('fEdit').addEventListener('submit', async ev => { ev.preventDefault(); const d = {codigo: c, familia: $('eNombre').value, pases: $('ePases').value, estado: $('eEstado').value, asistentes: $('eAsist').value}; if ($('eReconf')) d.reconfirmo = $('eReconf').value; if (await op('guardarFamilia', d)) { cerrarModal(); toast('Guardado'); } });
+  } else if (b.dataset.a === 'borrar') {
+    if (borrarPend !== c) { borrarPend = c; pintarInv(); clearTimeout(accionInv.t); accionInv.t = setTimeout(() => { borrarPend = ''; if (tab === 'inv') pintarInv(); }, 4000); return; }
+    borrarPend = ''; if (await op('borrarFamilia', {codigo: c})) toast('Borré a ' + f.familia + ' y liberé sus sillas');
+  }
+}
+function abrirModal(html, ancho) { $('modalCard').className = 'card' + (ancho ? ' ancho' : ''); $('modalCard').innerHTML = html; $('modal').classList.remove('hide'); }
+function cerrarModal() { $('modal').classList.add('hide'); $('modalCard').innerHTML = ''; if (mesaAbierta) { mesaAbierta = 0; if (S && tab === 'mesas') pintarMesas(); } }
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-cerrar]')) cerrarModal(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').classList.contains('hide')) cerrarModal(); });
+
+// ----- Mapa de mesas -----
+function candidatos(todos) {
+  const verPend = todos || $('verPend').checked;
+  return S.familias.filter(f => f.estado === 'confirmado' || (verPend && f.estado === 'pendiente'))
+    .map(f => ({f, meta: metaDe(f), faltan: metaDe(f) - sentados(f.codigo).length}))
+    .sort((a, b) => a.f.familia.localeCompare(b.f.familia, 'es'));
+}
+function libresEn(m) { let n = 0; for (let s = 1; s <= CFG.SILLAS; s++) { const a = asientoEn(m, s); if (!a || a.estado !== 'asignado') n++; } return n; }
+function pintarMesas() {
+  if (famActiva && !famPor(famActiva)) famActiva = '';
+  const cands = candidatos().filter(x => x.faltan > 0 || x.f.codigo === famActiva);
+  $('famSel').innerHTML = cands.length ? cands.map(x => '<button type="button" data-c="' + esc(x.f.codigo) + '" aria-pressed="' + (x.f.codigo === famActiva) + '"><span>' + esc(x.f.familia) + '</span><small>' +
+    (x.faltan > 0 ? 'faltan ' + x.faltan : 'completa') + (x.f.estado === 'pendiente' ? ' · sin confirmar' : '') + '</small></button>').join('') : '<p style="margin:0">Todas las familias confirmadas ya tienen lugar.</p>';
+  const fa = famActiva && famPor(famActiva);
+  $('guia').textContent = fa ? 'Toca una mesa para sentar a ' + fa.familia + ' (' + plural(Math.max(0, metaDe(fa) - sentados(fa.codigo).length), 'lugar', 'lugares') + ' por acomodar).' : 'Toca una mesa para ver quién está sentado, mover sillas o agregar gente ahí.';
+  $('mapaSalon').innerHTML = salonHTML(m => {
+    const asig = [], cls = [];
+    for (let s = 1; s <= CFG.SILLAS; s++) { const a = asientoEn(m, s); if (a && a.estado === 'asignado') asig.push(claseAsiento(a)); }
+    if (asig.length === CFG.SILLAS) cls.push('llena');
+    if (asig.length && asig.every(c => c === 'lleg')) cls.push('llegada');
+    if (mesaAbierta === m) cls.push('activa');
+    return '<button type="button" class="mt ' + cls.join(' ') + '" data-mesa="' + m + '" aria-label="Mesa ' + m + ', ' + asig.length + ' de ' + CFG.SILLAS + ' ocupadas">' + mtSVG(m, s => claseAsiento(asientoEn(m, s))) + '</button>';
+  });
+  let lm = '';
+  for (let m = 1; m <= CFG.MESAS; m++) {
+    const lista = S.asientos.filter(a => +a.mesa === m).sort((a, b) => a.silla - b.silla);
+    const grupos = [];
+    lista.forEach(a => { const c = claseAsiento(a), g = grupos.find(x => x.familia === a.familia && x.c === c); g ? g.s.push(a.silla) : grupos.push({familia: a.familia, c, s: [a.silla]}); });
+    lm += '<div class="lm" data-mesa="' + m + '" role="button" tabindex="0"><b>Mesa ' + m + ' · ' + lista.filter(a => a.estado === 'asignado').length + '/' + CFG.SILLAS + '</b>' +
+      (grupos.length ? grupos.map(g => '<div class="' + (g.c === 'asig' ? '' : g.c) + '">' + esc(g.familia) + ' (' + g.s.length + ')</div>').join('') : '<em>Nadie asignado aún</em>') + '</div>';
+  }
+  $('listaMesas').innerHTML = lm;
+}
+async function clicSalon(e) {
+  const b = e.target.closest('button[data-mesa]'); if (!b) return;
+  const m = +b.dataset.mesa;
+  if (famActiva) {
+    const f = famPor(famActiva), faltan = metaDe(f) - sentados(famActiva).length, libres = libresEn(m);
+    if (faltan <= 0) { abrirMesa(m); return; }
+    if (!libres) { toast('La mesa ' + m + ' ya está llena'); return; }
+    const n = Math.min(faltan, libres);
+    if (await op('mesaAgregar', {mesa: m, codigo: famActiva, n, sillas: CFG.SILLAS})) {
+      const resto = faltan - n;
+      toast(resto ? 'Senté a ' + plural(n, 'persona', 'personas') + ' de ' + f.familia + ' en la mesa ' + m + '. Faltan ' + resto + ': toca otra mesa.' : f.familia + ' quedó en la mesa ' + m);
+      if (!resto) { famActiva = ''; pintarMesas(); }
+    }
+    return;
+  }
+  abrirMesa(m);
+}
+function abrirMesa(m) { mesaAbierta = m; abrirModal('', true); pintarMesaModal(); if (tab === 'mesas') pintarMesas(); }
+function pintarMesaModal() {
+  const m = mesaAbierta; if (!m) return;
+  const lista = S.asientos.filter(a => +a.mesa === m).sort((a, b) => a.silla - b.silla), libres = libresEn(m);
+  const cands = candidatos(true).filter(x => x.faltan > 0);
+  const sel = $('mSel') ? $('mSel').value : (famActiva || (cands[0] && cands[0].f.codigo) || '');
+  $('modalCard').innerHTML = '<button type="button" class="cerrar-x" data-cerrar aria-label="Cerrar">×</button><h3 style="text-align:left">Mesa ' + m + '</h3><p class="nota-p">' + (CFG.SILLAS - libres) + ' de ' + CFG.SILLAS + ' sillas ocupadas. Toca una silla gris o roja para sentar a la familia elegida abajo.</p>' +
+    '<div class="detalle" style="margin-top:12px"><div id="mesaGrande">' + mesaHTML(m, s => claseAsiento(asientoEn(m, s)), true) + '</div><div>' +
+    '<div class="asig">' + (lista.length ? lista.map(a => '<div><span>S' + a.silla + ': ' + esc(a.familia) + (a.estado === 'liberado' ? ' <span class="chip no">liberada</span>' : claseAsiento(a) === 'lleg' ? ' <span class="chip lleg">llegó</span>' : '') + '</span><span class="mini-btns">' +
+      (a.estado === 'asignado' ? '<button type="button" class="mini" data-acc="liberar" data-s="' + a.silla + '">Liberar</button>' : '') + '<button type="button" class="mini peligro" data-acc="quitar" data-s="' + a.silla + '">Quitar</button></span></div>').join('') : '<p class="nota-p">Nadie asignado aún.</p>') + '</div>' +
+    (libres ? '<form id="fMesa" style="margin-top:14px"><div class="campo"><label for="mSel">Agregar a esta mesa</label><select id="mSel">' +
+      (cands.length ? cands.map(x => '<option value="' + esc(x.f.codigo) + '"' + (x.f.codigo === sel ? ' selected' : '') + '>' + esc(x.f.familia) + ' · faltan ' + x.faltan + (x.f.estado === 'pendiente' ? ' (sin confirmar)' : '') + '</option>').join('') : '<option value="">Nadie pendiente de lugar</option>') + '</select></div>' +
+      '<div class="fila-form" style="margin-top:10px"><div class="campo chico"><label for="mN">Personas</label><input id="mN" type="number" min="1" max="' + libres + '" value="1"></div><button class="btn" type="submit"' + (cands.length ? '' : ' disabled') + '>Sentar aquí</button></div></form>' : '<p class="aviso">Esta mesa está llena.</p>') +
+    '</div></div>';
+  const ajustarN = () => { const x = cands.find(y => y.f.codigo === $('mSel').value); if (x) $('mN').value = Math.min(x.faltan, libres); };
+  if ($('mSel')) { ajustarN(); $('mSel').addEventListener('change', ajustarN); }
+  if ($('fMesa')) $('fMesa').addEventListener('submit', async e => { e.preventDefault(); const c = $('mSel').value; if (!c) return; if (await op('mesaAgregar', {mesa: m, codigo: c, n: $('mN').value, sillas: CFG.SILLAS})) toast('Listo: ' + famPor(c).familia + ' en la mesa ' + m); });
+  $('modalCard').onclick = async e => {
+    const acc = e.target.closest('button[data-acc]');
+    if (acc) { await op(acc.dataset.acc, {mesa: m, silla: +acc.dataset.s}); return; }
+    const sb = e.target.closest('button.sil'); if (!sb) return;
+    const s = +sb.dataset.s, a = asientoEn(m, s);
+    if (a && a.estado === 'asignado') { toast('Silla ' + s + ': ' + a.familia); return; }
+    const c = $('mSel') && $('mSel').value; if (!c) { toast('No hay nadie pendiente de lugar'); return; }
+    await op('asignar', {mesa: m, silla: s, codigo: c});
+  };
+}
+
+// ----- Recepción con QR -----
+let lector = null;
+function cargarScript(src) { return new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; setTimeout(() => mal(new Error('tiempo')), 12000); document.head.appendChild(s); }); }
+async function abrirCamara() {
+  $('camErr').textContent = '';
+  try {
+    if (!window.Html5Qrcode) { try { await cargarScript('https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js'); } catch (e) { await cargarScript('https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js'); } }
+    $('lector').classList.remove('hide');
+    lector = new Html5Qrcode('lector');
+    await lector.start({facingMode: 'environment'}, {fps: 10, qrbox: 230}, txt => { const c = codigoDeQR(txt); detenerCamara(); buscarLlegada(c || txt); });
+    $('btnEscanear').classList.add('hide'); $('btnDetener').classList.remove('hide');
+  } catch (e) {
+    $('lector').classList.add('hide'); lector = null;
+    $('camErr').textContent = 'No pude abrir la cámara aquí. En la invitación ya publicada funciona desde tu celular; mientras, escribe el código del pase.';
+  }
+}
+function detenerCamara() {
+  if (lector) { const l = lector; lector = null; l.stop().catch(() => {}).finally(() => { try { l.clear(); } catch (e) {} }); }
+  $('lector').classList.add('hide'); $('btnEscanear').classList.remove('hide'); $('btnDetener').classList.add('hide');
+}
+function codigoDeQR(t) { const m = String(t).match(/#p-([A-Za-z0-9]{6})/) || String(t).match(/^\s*([A-Za-z0-9]{6})\s*$/); return m ? m[1].toUpperCase() : ''; }
+function buscarLlegada(c) {
+  c = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const f = famPor(c);
+  if (!f) { llegSel = ''; $('resLlegada').innerHTML = '<p class="err" style="text-align:left">No encontré ese pase. Revisa el código.</p>'; return; }
+  llegSel = c; $('codManual').value = ''; pintarLlegada();
+}
+let llegN = 0;
+function pintarLlegada() {
+  const f = famPor(llegSel); if (!f) { $('resLlegada').innerHTML = ''; return; }
+  const ms = [...new Set(sentados(f.codigo).map(a => a.mesa))];
+  if (!llegN || llegN > +f.pases) llegN = +f.llegaron || +f.asistentes || +f.pases;
+  const hora = f.llegada ? new Date(f.llegada).toLocaleTimeString('es-MX', {hour: 'numeric', minute: '2-digit'}) : '';
+  $('resLlegada').innerHTML = '<div class="res-llegada"><h3>' + esc(f.familia) + '</h3>' +
+    '<p style="margin-top:6px"><span class="chip ' + esc(f.estado) + '">' + esc(etiqueta[f.estado]) + (f.estado === 'confirmado' ? ' · ' + esc(f.asistentes) : '') + '</span> ' + (ms.length ? '<b style="font-weight:500">Mesa ' + ms.join(' y ') + '</b>' : '<span class="chip falta">Sin mesa asignada</span>') + '</p>' +
+    (f.estado === 'no' ? '<p class="aviso">Esta familia había dicho que no asistiría.</p>' : '') +
+    (+f.llegaron ? '<p class="nota-p">Ya registrados: ' + plural(+f.llegaron, 'persona', 'personas') + ' a las ' + esc(hora) + '.</p>' : '') +
+    '<p class="nota-p" style="margin-top:12px">¿Cuántos llegaron? (tiene ' + plural(+f.pases, 'pase', 'pases') + ')</p><div class="contador"><button type="button" data-l="-1" aria-label="Uno menos">−</button><b>' + llegN + '</b><button type="button" data-l="1" aria-label="Uno más">+</button></div>' +
+    '<div class="acciones" style="justify-content:flex-start"><button type="button" class="btn" data-l="ok">' + (+f.llegaron ? 'Actualizar llegada' : 'Registrar llegada') + '</button>' + (+f.llegaron ? '<button type="button" class="btn sec" data-l="0">Quitar llegada</button>' : '') + '<button type="button" class="btn sec" data-l="sig">Escanear siguiente</button></div></div>';
+}
+async function clicLlegada(e) {
+  const b = e.target.closest('button[data-l]'); if (!b) return;
+  const f = famPor(llegSel); if (!f) return;
+  const a = b.dataset.l;
+  if (a === '1' || a === '-1') { llegN = Math.max(1, Math.min(+f.pases, llegN + +a)); pintarLlegada(); return; }
+  if (a === 'sig') { llegSel = ''; llegN = 0; $('resLlegada').innerHTML = ''; abrirCamara(); return; }
+  const personas = a === '0' ? 0 : llegN;
+  if (await op('llegada', {codigo: f.codigo, personas})) {
+    const ms = [...new Set(sentados(f.codigo).map(x => x.mesa))];
+    toast(personas ? '¡Bienvenidos, ' + f.familia + '!' + (ms.length ? ' Mesa ' + ms.join(' y ') : '') : 'Quité la llegada de ' + f.familia);
+  }
+}
+function pintarRecep() {
+  const conf = S.familias.filter(f => f.estado === 'confirmado').reduce((t, f) => t + (+f.asistentes || 0), 0);
+  const lleg = S.familias.filter(f => +f.llegaron), n = lleg.reduce((t, f) => t + (+f.llegaron || 0), 0);
+  $('llegNum').textContent = n; $('llegTxt').textContent = 'de ' + plural(conf, 'persona confirmada', 'personas confirmadas') + ' ya llegaron';
+  $('llegBar').style.width = (conf ? Math.min(100, n / conf * 100) : 0).toFixed(1) + '%';
+  $('llegLista').innerHTML = lleg.length ? lleg.slice().sort((a, b) => String(b.llegada).localeCompare(String(a.llegada))).map(f => {
+    const ms = [...new Set(sentados(f.codigo).map(a => a.mesa))];
+    return '<div><span>' + esc(f.familia) + ' · ' + plural(+f.llegaron, 'persona', 'personas') + '</span><span style="color:#888">' + (ms.length ? 'Mesa ' + ms.join(', ') + ' · ' : '') + esc(f.llegada ? new Date(f.llegada).toLocaleTimeString('es-MX', {hour: 'numeric', minute: '2-digit'}) : '') + '</span></div>';
+  }).join('') : '<p class="nota-p">Aún no llega nadie. En el mapa de mesas, las sillas de quien llegue se pintan de azul.</p>';
+  if (llegSel) pintarLlegada();
+}
+
+// =================== RUTA ===================
+let invLista = false, admLista = false;
+function ruta() {
+  const adm = location.hash === '#admin';
+  $('invitacion').classList.toggle('hide', adm); $('admin').classList.toggle('hide', !adm);
+  if (adm) { document.body.classList.remove('cerrado'); if (!admLista) { admLista = true; iniciarAdmin(); } }
+  else { if (!invLista) { invLista = true; iniciarInvitacion(); } else { if (!$('sobre').classList.contains('fin')) document.body.classList.add('cerrado'); const c = leerCodigo(); if (c && c !== codigo) { codigo = c; cargarFamilia(); } } }
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', () => {
+  const adm = location.hash === '#admin', viendoAdm = !$('admin').classList.contains('hide');
+  if (adm !== viendoAdm) { if (!adm) detenerCamara(); ruta(); return; }
+  if (!adm) { const c = leerCodigo(); if (c && c !== codigo) { codigo = c; cargarFamilia(); } }
+});
+ruta();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
